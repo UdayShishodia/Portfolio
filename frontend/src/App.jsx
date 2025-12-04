@@ -1,6 +1,6 @@
 // src/App.jsx
 import Orb from '@/components/Orb';   // <-- note capital "O"
-import './App.alt.css';
+import './app.alt.css';
 
 import devImage from '@/assets/dev.png';
 

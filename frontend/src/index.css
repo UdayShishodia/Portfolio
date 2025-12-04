@@ -1,160 +1,10 @@
-/* src/index.css */
+/* index.alt.css */
+/* ================================
+   Global theme & base styling
+   Inspired by: CHRLS, Zünc, Bleibtgleich, Webisoft
+   ================================= */
 
-/* Tailwind v4 entry + plugins */
-@import "tailwindcss";
-@import "tw-animate-css";
-
-@custom-variant dark (&:is(.dark *));
-
-/* =========
-   THEME
-   ========= */
-
-:root {
-  /* Orb accent colours – match the component */
-  --accent-orb: #a855f7;              /* violet */
-  --accent-orb-secondary: #22d3ee;    /* cyan */
-
-  /* Background – dark spacey gradient */
-  --bg: #020617;
-  --bg-alt: #020617;
-
-  /* Main brand colours */
-  --primary: #38bdf8;           /* cyan */
-  --primary-soft: #0ea5e9;
-  --accent: #a855f7;            /* violet accent */
-
-  /* Text */
-  --text-main: #e5e7eb;
-  --text-muted: #94a3b8;
-
-  /* Surfaces */
-  --surface: rgba(15, 23, 42, 0.9); /* navy glass */
-  --surface-soft: rgba(15, 23, 42, 0.6);
-
-  /* Shadows */
-  --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.85);
-
-  /* Tailwind tokens (unchanged except colours refer to above) */
-  --radius: 0.75rem;
-  --background: #020617;
-  --foreground: #e5e7eb;
-  --card: #020617;
-  --card-foreground: #e5e7eb;
-  --popover: #020617;
-  --popover-foreground: #e5e7eb;
-  --primary-foreground: #0b1220;
-  --secondary: #020617;
-  --secondary-foreground: #e5e7eb;
-  --muted: #020617;
-  --muted-foreground: #94a3b8;
-  --accent-foreground: #0b1220;
-  --destructive: #ef4444;
-  --border: #1f2937;
-  --input: #1f2937;
-  --ring: #38bdf8;
-  --chart-1: #38bdf8;
-  --chart-2: #a855f7;
-  --chart-3: #22d3ee;
-  --chart-4: #f97316;
-  --chart-5: #22c55e;
-  --sidebar: #020617;
-  --sidebar-foreground: #e5e7eb;
-  --sidebar-primary: #38bdf8;
-  --sidebar-primary-foreground: #0b1220;
-  --sidebar-accent: #a855f7;
-  --sidebar-accent-foreground: #0b1220;
-  --sidebar-border: #1f2937;
-  --sidebar-ring: #38bdf8;
-}
-
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-}
-
-/* Tailwind theme mapping */
-
-@theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-}
-
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-}
-
-/* =========
-   GLOBAL
-   ========= */
+/* --- Reset-ish base --- */
 
 *,
 *::before,
@@ -166,24 +16,206 @@ html,
 body {
   margin: 0;
   padding: 0;
-  height: 100%;
+  min-height: 100%;
 }
+
+/* --- Global variables – tweak to change the whole vibe --- */
+:root {
+  /* Colors */
+  --color-bg: #f5f3ee;          /* warm off-white background */
+  --color-bg-alt: #ece8de;      /* subtle section contrast */
+  --color-paper: #fdfbf6;       /* for hero card / content blocks */
+
+  --color-text: #111827;        /* near-black */
+  --color-text-muted: #6b7280;  /* slate grey for secondary copy */
+  --color-border-subtle: #e5e5e0;
+
+  --color-accent: #16a34a;      /* primary accent – fresh green */
+  --color-accent-soft: #bbf7d0; /* soft green background */
+  --color-accent-alt: #f97316;  /* secondary accent – warm orange */
+
+  /* Typography */
+  --font-display: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Sizing & scale */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
+
+  --shadow-soft: 0 18px 35px rgba(15, 23, 42, 0.18);
+
+  --container-width: 1120px;
+  --gutter: 1.5rem;
+
+  /* Transitions */
+  --transition-fast: 150ms ease-out;
+  --transition-med: 200ms ease-out;
+}
+
+/* --- Base document styles --- */
+
 body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-text);
   background:
-    radial-gradient(circle at 10% 0%, rgba(168, 85, 247, 0.35), transparent 60%),
-    radial-gradient(circle at 90% 85%, rgba(34, 211, 238, 0.25), transparent 55%),
-    radial-gradient(circle at 50% 120%, rgba(8, 47, 73, 0.9), #020617);
+    radial-gradient(circle at 0% 0%, rgba(22, 163, 74, 0.08), transparent 55%),
+    radial-gradient(circle at 100% 100%, rgba(249, 115, 22, 0.08), transparent 55%),
+    var(--color-bg);
 }
 
+/* smoother scrolling for section jumps */
+html {
+  scroll-behavior: smooth;
+}
 
+/* Remove default link styling – we style them intentionally */
 a {
   color: inherit;
   text-decoration: none;
 }
 
-button {
-  font-family: inherit;
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
- 
+
+/* --- Global typography scale --- */
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.03em;
+}
+
+p {
+  margin: 0;
+}
+
+strong {
+  font-weight: 600;
+}
+
+/* --- Utilities & layout helpers --- */
+
+/* Constrains content width */
+.container {
+  width: min(var(--container-width), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+/* Section wrapper with vertical spacing & subtle divider */
+.section {
+  padding-block: clamp(3rem, 6vw, 4.5rem);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+/* Last section can opt-out of border if desired using .section--no-border */
+.section.section--no-border {
+  border-bottom: none;
+}
+
+/* Section heading with optional eyebrow label */
+.section-header {
+  margin-bottom: 1.75rem;
+}
+
+.section-eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+}
+
+/* Helper text styles */
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+.text-sm {
+  font-size: 0.875rem;
+}
+
+.text-xs {
+  font-size: 0.75rem;
+}
+
+/* Simple tag/label style – for roles/tech stacks, etc. */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(156, 163, 175, 0.4);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+}
+
+/* Horizontal rule variant for dividing content blocks */
+.rule {
+  width: 100%;
+  border: none;
+  border-top: 1px solid var(--color-border-subtle);
+  margin-block: 2rem;
+}
+
+/* Basic button primitive – extended in App.alt.css */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  cursor: pointer;
+  background: none;
+  color: var(--color-text);
+  transition:
+    background-color var(--transition-med),
+    color var(--transition-med),
+    border-color var(--transition-med),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+/* Use .btn-primary and .btn-ghost in App.alt.css for specifics */
+
+/* Simple layout utility for stacked vertical rhythm */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ===============
+   Media Queries
+   =============== */
+
+@media (max-width: 768px) {
+  :root {
+    --gutter: 1.25rem;
+  }
+
+  body {
+    font-size: 15px;
+  }
+}

@@ -1,94 +1,6 @@
 // src/App.jsx
-import Orb from '@/components/Orb';   // <-- note capital "O"
-import './app.alt.css';
+import './app.css';
 
-import devImage from '@/assets/dev.png';
-
-
-// function App() {
-//   return (
-//     <>
-//       {/* Top bar */}
-//       <header className="topbar">
-//         <div className="logo-box">U</div>
-
-//         <nav className="nav">
-//           <a href="#home" className="nav-link nav-link-active">HOME</a>
-//           <a href="#skills" className="nav-link">SKILLS</a>
-//           <a href="#projects" className="nav-link">PROJECTS</a>
-//           <a href="#contact" className="nav-link">CONTACT</a>
-//         </nav>
-//       </header>
-
-//       {/* Hero */}
-//       <main id="home" className="hero-wrapper">
-//         {/* Centered orb in the background */}
-//         <div className="orb-background">
-//           <Orb />
-//         </div>
-
-//         <section className="hero">
-//           {/* LEFT: text */}
-//           <div className="hero-left">
-//             <p className="hero-hello">HELLO!</p>
-
-//             <h1 className="hero-heading">
-//               I&apos;m <span className="hero-heading-highlight">Uday</span>
-//             </h1>
-
-//             <p className="hero-subheading">
-//               I&apos;m a <span className="hero-subheading-highlight">full stack</span> developer
-//             </p>
-
-//             <p className="hero-description">
-//               I specialize in developing and deploying responsive websites and web applications using
-//               .NET, React, Node.js, and SQL.
-//             </p>
-
-//             {/* Social icons row – keep your own icons here if you already had them */}
-//              <div class="hero-social">
-//             <a
-//               href="https://github.com/your-github"
-//               target="_blank"
-//               rel="noreferrer"
-//             >
-//               <i class="fa-brands fa-github"></i>
-//             </a>
-//             <a
-//               href="https://www.linkedin.com/in/your-linkedin"
-//               target="_blank"
-//               rel="noreferrer"
-//             >
-//               <i class="fa-brands fa-linkedin"></i>
-//             </a>
-//             <a
-//               href="https://stackoverflow.com/users/your-id"
-//               target="_blank"
-//               rel="noreferrer"
-//             >
-//               <i class="fa-brands fa-stack-overflow"></i>
-//             </a>
-//           </div>
-
-
-//             <button className="hero-button">Contact Me</button>
-//           </div>
-
-//           {/* RIGHT: image card */}
-//           <div className="hero-right">
-//             <div className="hero-image-card">
-//              <img
-//   src={devImage}
-//   alt="Developer illustration"
-// />
-
-//             </div>
-//           </div>
-//         </section>
-//       </main>
-//     </>
-//   );
-// }
 function App() {
   const currentYear = new Date().getFullYear();
 
@@ -356,13 +268,12 @@ function App() {
 
               <div className="contact-links">
                 {/* TODO: replace # with your real profile URLs */}
-                <a href="#" className="contact-link">
+                <a href="https://www.linkedin.com/in/uday-singh-shishodia-614b8332b/" className="contact-link">
                   LinkedIn
                 </a>
-                <a href="#" className="contact-link">
+                <a href="https://github.com/UdayShishodia" className="contact-link">
                   GitHub
                 </a>
-                {/* phone link removed on purpose */}
               </div>
             </div>
           </div>

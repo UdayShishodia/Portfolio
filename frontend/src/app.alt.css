@@ -1,0 +1,520 @@
+/* App.alt.css */
+/* ==============================================
+   Layout & components for portfolio theme v2
+   Big type, off-white, editorial-ish layout
+   =============================================== */
+
+/* Root wrapper */
+
+#root {
+  min-height: 100vh;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ====================
+   Header / Navigation
+   ==================== */
+
+.app-header {
+  position: sticky;                 /* stays visible while scrolling */
+  top: 0;
+  z-index: 20;
+  background: rgba(245, 243, 238, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.app-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 4.25rem;
+}
+
+/* Left side: wordmark + small meta line */
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.brand-tagline {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-text-muted);
+}
+
+/* Right side: navigation */
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-text-muted);
+  padding-block: 0.15rem;
+}
+
+/* Small index number like “01” “02” */
+.nav-index {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  color: var(--color-accent);
+}
+
+/* Underline hover effect */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.35rem;
+  width: 0;
+  height: 1px;
+  background: var(--color-text);
+  transition: width var(--transition-fast);
+}
+
+.nav-link:hover {
+  color: var(--color-text);
+}
+
+.nav-link:hover::after,
+.nav-link--active::after {
+  width: 100%;
+}
+
+.nav-link--active {
+  color: var(--color-text);
+}
+
+/* Simple mobile fallback: stack brand & hide nav if needed */
+@media (max-width: 768px) {
+  .app-header-inner {
+    gap: 1rem;
+  }
+
+  .nav {
+    display: none; /* you can swap to a burger menu later */
+  }
+}
+
+/* =========
+   Main
+   ========= */
+
+.app-main {
+  flex: 1;
+}
+
+/* ===============================
+   Hero – big, text-heavy intro
+   =============================== */
+
+.hero {
+  min-height: calc(100vh - 4.25rem); /* full viewport minus header */
+  display: flex;
+  align-items: center;
+  background: radial-gradient(circle at 0% 0%, rgba(22, 163, 74, 0.08), transparent 55%),
+              radial-gradient(circle at 100% 100%, rgba(249, 115, 22, 0.08), transparent 55%),
+              var(--color-bg);
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+
+/* Left side: main copy */
+
+.hero-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: baseline;
+  margin-bottom: 1.25rem;
+}
+
+.hero-meta-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.hero-meta-location {
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.hero-title {
+  font-size: clamp(2.6rem, 4.6vw, 3.4rem);
+  line-height: 1.05;
+  margin-bottom: 0.75rem;
+}
+
+.hero-title strong {
+  font-weight: 700;
+}
+
+.hero-subtitle {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  margin-bottom: 1.4rem;
+  color: var(--color-text-muted);
+}
+
+.hero-body {
+  font-size: 0.95rem;
+  max-width: 34rem;
+  color: var(--color-text-muted);
+}
+
+/* Hero actions */
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.btn-primary {
+  background: var(--color-text);
+  color: #f9fafb;
+  border-color: var(--color-text);
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 20px 30px rgba(15, 23, 42, 0.35);
+}
+
+.btn-ghost {
+  border-color: rgba(148, 163, 184, 0.7);
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(4px);
+}
+
+.btn-ghost:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Right side: simple panel (could be avatar, stats, or “currently” box) */
+
+.hero-aside {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+}
+
+.hero-aside-card {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  padding: 1.4rem 1.6rem;
+  background: var(--color-paper);
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.hero-aside-title {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-text-muted);
+}
+
+.hero-aside-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  font-size: 0.85rem;
+}
+
+.hero-aside-label {
+  color: var(--color-text-muted);
+}
+
+.hero-aside-value {
+  font-family: var(--font-display);
+}
+
+/* Hero mobile layout */
+
+@media (max-width: 900px) {
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .hero-aside {
+    order: -1; /* show panel above text on small screens if you want */
+  }
+}
+
+/* ======================
+   Projects section
+   ====================== */
+
+.projects {
+  background: var(--color-bg-alt);
+}
+
+.project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+/* Project row – structured but simple */
+
+.project-card {
+  display: grid;
+  grid-template-columns: minmax(0, 2.4fr) minmax(0, 2fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  padding-block: 0.9rem;
+  border-top: 1px solid rgba(209, 213, 219, 0.7);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.project-card:last-child {
+  border-bottom: 1px solid rgba(209, 213, 219, 0.7);
+}
+
+.project-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+}
+
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-text-muted);
+}
+
+.project-description {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.project-link {
+  justify-self: flex-end;
+  align-self: center;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-accent);
+}
+
+.project-card:hover {
+  background: rgba(255, 255, 255, 0.7);
+  transform: translateY(-1px);
+}
+
+/* Projects responsive */
+
+@media (max-width: 900px) {
+  .project-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+
+  .project-link {
+    justify-self: flex-start;
+  }
+}
+
+/* ======================
+   About section
+   ====================== */
+
+.about-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 2.5rem;
+}
+
+.about-text {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  max-width: 36rem;
+}
+
+.about-text p + p {
+  margin-top: 1rem;
+}
+
+/* Simple “profile / info” block */
+
+.about-aside {
+  align-self: flex-start;
+}
+
+.about-card {
+  border-radius: var(--radius-lg);
+  padding: 1.3rem 1.5rem;
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-paper);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+}
+
+.about-card-title {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  margin-bottom: 0.6rem;
+}
+
+.about-card-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.about-card-list li {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  padding-block: 0.3rem;
+}
+
+/* About responsive */
+
+@media (max-width: 900px) {
+  .about-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ======================
+   Contact & Footer
+   ====================== */
+
+.contact {
+  background: var(--color-bg);
+}
+
+.contact-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.contact-title {
+  font-size: 1.4rem;
+  font-family: var(--font-display);
+}
+
+.contact-body {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  max-width: 30rem;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/* Small, tight social links */
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.contact-link {
+  position: relative;
+  padding-bottom: 0.1rem;
+}
+
+.contact-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: rgba(148, 163, 184, 0.9);
+  transform-origin: left;
+  transform: scaleX(0.4);
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.contact-link:hover::after {
+  transform: scaleX(1);
+  background: var(--color-text);
+}
+
+/* Footer */
+
+.footer {
+  padding-block: 1.5rem;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.footer-meta {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* Footer responsive */
+
+@media (max-width: 768px) {
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

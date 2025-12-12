@@ -7,7 +7,7 @@ import './css/index.css';
 import App from './App.jsx';
 
 createRoot(document.getElementById('root')).render(
-    <FadeContent blur={true} duration={1.5} ease='power2.out' initialOpacity={0}>
+    <FadeContent blur={true} duration={2} ease='bounce.out' initialOpacity={0}>
 
   <StrictMode>
     <App />

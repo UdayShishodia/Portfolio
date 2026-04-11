@@ -24,33 +24,6 @@ Built as a small multi-page React app with a warm off-white editorial look, a ha
 - `ScrollStack` — scroll-pinned stacking cards on the Work page, showing projects and experience
 - `FadeContent` — GSAP fade-in that re-plays on every route change, keyed by `location.pathname`
 
-## Project structure
-
-```
-frontend/
-├── index.html
-├── package.json
-├── vite.config.js
-└── src/
-    ├── main.jsx            # BrowserRouter mount
-    ├── App.jsx             # <Routes> config
-    ├── components/
-    │   ├── Layout.jsx      # shared header (Dock) + footer + FadeContent outlet
-    │   ├── Dock.jsx
-    │   ├── TextPressure.jsx
-    │   ├── TiltedCard.jsx
-    │   ├── ScrollStack.jsx
-    │   └── FadeContent.jsx
-    ├── pages/
-    │   ├── HomePage.jsx
-    │   ├── WorkPage.jsx
-    │   ├── AboutPage.jsx
-    │   └── ContactPage.jsx
-    └── css/
-        ├── index.css       # reset, tokens, base typography
-        └── app.css         # layout + component rules
-```
-
 ## Running locally
 
 ```bash
@@ -58,8 +31,6 @@ cd frontend
 npm install
 npm run dev
 ```
-
-Then open the URL Vite prints (typically `http://localhost:5173`).
 
 ## Scripts
 

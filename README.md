@@ -78,16 +78,4 @@ Client-side routing requires the host to serve `index.html` for any non-asset pa
 
 Content (copy, photos, résumé details) © Uday Shishodia. Feel free to read the code for reference.
 
----
 
-## Updated portfolio description
-
-Paste-ready replacement for the current portfolio entry:
-
-> **Project Domain:** Professional Branding / Personal Site
->
-> **Description:** A multi-page personal portfolio showcasing my experience, projects, and contact info — including my 1st place finish at Hack4Change 2026 with CommonGround. Built as a React Router app with four dedicated pages (Home, Work, About, Contact), a warm off-white editorial theme, and custom animated UI pieces: a macOS-style Dock nav, a cursor-reactive `TextPressure` hero headline, a tilt-on-hover profile card, and a Lenis-powered scroll-stacking Work page.
->
-> **Tools Used:** React 19, Vite 7, React Router 7, hand-written CSS with custom properties, GSAP, Motion, Lenis, React Icons, ESLint. Deployed as a static build.
->
-> **Project Outcomes:** A live, updatable portfolio I can hand to employers, and a sandbox for experimenting with scroll-driven animation, routing patterns, and hand-rolled design systems without leaning on a UI kit.

@@ -57,66 +57,10 @@
   color: var(--color-text-muted);
 }
 
-/* Right side: navigation */
-
-.nav {
-  display: flex;
-  align-items: center;
-  gap: 1.75rem;
-}
-
-.nav-link {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  color: var(--color-text-muted);
-  padding-block: 0.15rem;
-}
-
-/* Small index number like “01” “02” */
-.nav-index {
-  font-family: var(--font-display);
-  font-size: 0.7rem;
-  color: var(--color-accent);
-}
-
-/* Underline hover effect */
-.nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -0.35rem;
-  width: 0;
-  height: 1px;
-  background: var(--color-text);
-  transition: width var(--transition-fast);
-}
-
-.nav-link:hover {
-  color: var(--color-text);
-}
-
-.nav-link:hover::after,
-.nav-link--active::after {
-  width: 100%;
-}
-
-.nav-link--active {
-  color: var(--color-text);
-}
-
-/* Simple mobile fallback: stack brand & hide nav if needed */
+/* Simple mobile fallback: stack brand */
 @media (max-width: 768px) {
   .app-header-inner {
     gap: 1rem;
-  }
-
-  .nav {
-    display: none; /* you can swap to a burger menu later */
   }
 }
 

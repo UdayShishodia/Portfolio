@@ -41,15 +41,6 @@ export default function ProjectPage() {
 
             <hr className="project-detail-sidebar-rule" />
 
-            <div className="project-detail-meta">
-              <div className="project-detail-meta-label">Tags</div>
-              <div className="project-detail-meta-value">
-                {project.tags.join(' · ')}
-              </div>
-            </div>
-
-            <hr className="project-detail-sidebar-rule" />
-
             {prev && (
               <div className="project-detail-meta">
                 <div className="project-detail-meta-label">

@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal portfolio site for **Uday Shishodia** — Software Development student at NBCC (Moncton, NB).
+Personal portfolio
 
 Built as a small multi-page React app with a warm off-white editorial look, a handful of hand-animated UI pieces, and no heavyweight design systems bolted on.
 
@@ -40,10 +40,6 @@ npm run dev
 | `npm run build` | Production build to `frontend/dist/`   |
 | `npm run preview` | Preview the production build locally |
 | `npm run lint`  | Run ESLint across the project          |
-
-## Deployment
-
-Client-side routing requires the host to serve `index.html` for any non-asset path (otherwise `/work` → 404 on refresh). Vite's dev server handles this out of the box; for Netlify / Vercel / GitHub Pages add a redirect or rewrite to `index.html`.
 
 ## License
 

@@ -102,8 +102,8 @@ function App() {
                 containerWidth="260px"
                 imageHeight="260px"
                 imageWidth="260px"
-                rotateAmplitude={12}
-                scaleOnHover={1.08}
+                rotateAmplitude={5}
+                scaleOnHover={1.15}
                 showMobileWarning={false}
                 showTooltip={false}
                 displayOverlayContent={false}

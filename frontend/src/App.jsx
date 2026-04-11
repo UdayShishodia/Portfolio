@@ -1,6 +1,7 @@
 // src/App.jsx
 import './css/app.css';
 import Dock from './components/Dock';
+import TiltedCard from './components/TiltedCard';
 
 function App() {
   const currentYear = new Date().getFullYear();
@@ -23,10 +24,11 @@ function App() {
         <div className="app-header-inner container">
           <Dock
             items={dockItems}
-            panelHeight={52}
-            baseItemSize={36}
-            magnification={52}
-            distance={180}
+            panelHeight={64}
+            baseItemSize={44}
+            magnification={72}
+            distance={100}
+            dockHeight={84}
           />
         </div>
       </header>
@@ -90,8 +92,23 @@ function App() {
               </div>
             </div>
 
-            {/* Right: "Currently" card */}
+            {/* Right: Profile + "Currently" card */}
             <aside className="hero-aside">
+              <TiltedCard
+                imageSrc="/profile.jpg"
+                altText="Uday Shishodia"
+                captionText="Uday Shishodia"
+                containerHeight="260px"
+                containerWidth="260px"
+                imageHeight="260px"
+                imageWidth="260px"
+                rotateAmplitude={12}
+                scaleOnHover={1.08}
+                showMobileWarning={false}
+                showTooltip={false}
+                displayOverlayContent={false}
+              />
+
               <div className="hero-aside-card">
                 <div className="hero-aside-title">Currently</div>
 

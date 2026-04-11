@@ -31,9 +31,10 @@
 
 .app-header-inner {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  height: 4.25rem;
+  height: 5.5rem;
+  padding-top: 0.6rem;
 }
 
 /* Simple mobile fallback: stack brand */
@@ -56,7 +57,7 @@
    =============================== */
 
 .hero {
-  min-height: calc(100vh - 4.25rem); /* full viewport minus header */
+  min-height: calc(100vh - 5.5rem); /* full viewport minus header */
   display: flex;
   align-items: center;
   background: radial-gradient(circle at 0% 0%, rgba(22, 163, 74, 0.08), transparent 55%),
@@ -155,7 +156,10 @@
 .hero-aside {
   align-self: stretch;
   display: flex;
+  flex-direction: column;
   align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
 }
 
 .hero-aside-card {

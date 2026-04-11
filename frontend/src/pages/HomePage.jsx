@@ -12,7 +12,7 @@ export default function HomePage() {
           <div className="hero-title-block">
             <div className="hero-title-line hero-title-line--primary">
               <TextPressure
-                text="Software developer,"
+                text="Software developer"
                 flex
                 alpha={false}
                 stroke={false}
@@ -25,7 +25,7 @@ export default function HomePage() {
             </div>
             <div className="hero-title-line">
               <TextPressure
-                text="building practical, reliable solutions."
+                text="building practical reliable solutions"
                 flex
                 alpha={false}
                 stroke={false}
@@ -44,7 +44,7 @@ export default function HomePage() {
           </p>
 
           <p className="hero-body">
-            I&apos;m currently studying Information Technology – Software
+            I&apos;m currently studying Software
             Development at NBCC and have experience as a Support Analyst at
             Atlantic Lottery Corporation and as a Software Developer Intern
             at TinyTera. I&apos;ve worked with React, Tailwind, ASP.NET
@@ -56,7 +56,7 @@ export default function HomePage() {
             <Link to="/work" className="btn btn-primary">
               View selected work
             </Link>
-            <Link to="/contact" className="btn btn-ghost">
+            <Link to="/contact" className="btn btn-primary">
               Get in touch
             </Link>
           </div>

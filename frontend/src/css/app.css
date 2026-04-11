@@ -31,92 +31,16 @@
 
 .app-header-inner {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 4.25rem;
+  align-items: flex-start;
+  justify-content: center;
+  height: 5.5rem;
+  padding-top: 0.6rem;
 }
 
-/* Left side: wordmark + small meta line */
-.brand {
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-}
-
-.brand-name {
-  font-family: var(--font-display);
-  font-size: 1rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-.brand-tagline {
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--color-text-muted);
-}
-
-/* Right side: navigation */
-
-.nav {
-  display: flex;
-  align-items: center;
-  gap: 1.75rem;
-}
-
-.nav-link {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  color: var(--color-text-muted);
-  padding-block: 0.15rem;
-}
-
-/* Small index number like “01” “02” */
-.nav-index {
-  font-family: var(--font-display);
-  font-size: 0.7rem;
-  color: var(--color-accent);
-}
-
-/* Underline hover effect */
-.nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -0.35rem;
-  width: 0;
-  height: 1px;
-  background: var(--color-text);
-  transition: width var(--transition-fast);
-}
-
-.nav-link:hover {
-  color: var(--color-text);
-}
-
-.nav-link:hover::after,
-.nav-link--active::after {
-  width: 100%;
-}
-
-.nav-link--active {
-  color: var(--color-text);
-}
-
-/* Simple mobile fallback: stack brand & hide nav if needed */
+/* Simple mobile fallback: stack brand */
 @media (max-width: 768px) {
   .app-header-inner {
     gap: 1rem;
-  }
-
-  .nav {
-    display: none; /* you can swap to a burger menu later */
   }
 }
 
@@ -133,7 +57,7 @@
    =============================== */
 
 .hero {
-  min-height: calc(100vh - 4.25rem); /* full viewport minus header */
+  min-height: calc(100vh - 5.5rem); /* full viewport minus header */
   display: flex;
   align-items: center;
   background: radial-gradient(circle at 0% 0%, rgba(22, 163, 74, 0.08), transparent 55%),
@@ -150,36 +74,21 @@
 
 /* Left side: main copy */
 
-.hero-meta-row {
+.hero-title-block {
   display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  align-items: baseline;
-  margin-bottom: 1.25rem;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.9rem;
 }
 
-.hero-meta-label {
-  font-size: 0.75rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
+.hero-title-line {
+  position: relative;
+  width: 100%;
+  height: 5rem;
 }
 
-.hero-meta-location {
-  font-size: 0.75rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-}
-
-.hero-title {
-  font-size: clamp(2.6rem, 4.6vw, 3.4rem);
-  line-height: 1.05;
-  margin-bottom: 0.75rem;
-}
-
-.hero-title strong {
-  font-weight: 700;
+.hero-title-line--primary {
+  height: 6rem;
 }
 
 .hero-subtitle {
@@ -232,7 +141,10 @@
 .hero-aside {
   align-self: stretch;
   display: flex;
+  flex-direction: column;
   align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
 }
 
 .hero-aside-card {

@@ -1,8 +1,21 @@
 // src/App.jsx
 import './css/app.css';
+import { VscHome, VscCode, VscAccount, VscMail } from 'react-icons/vsc';
+import Dock from './components/Dock';
 
 function App() {
   const currentYear = new Date().getFullYear();
+
+  const scrollToId = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const dockItems = [
+    { icon: <VscHome size={18} />, label: 'Home', onClick: () => scrollToId('home') },
+    { icon: <VscCode size={18} />, label: 'Work', onClick: () => scrollToId('projects') },
+    { icon: <VscAccount size={18} />, label: 'About', onClick: () => scrollToId('about') },
+    { icon: <VscMail size={18} />, label: 'Contact', onClick: () => scrollToId('contact') },
+  ];
 
   return (
     <div className="app">
@@ -16,20 +29,13 @@ function App() {
             </span>
           </div>
 
-          <nav className="nav">
-            <a href="#home" className="nav-link nav-link--active">
-              <span className="nav-index">01</span> Home
-            </a>
-            <a href="#projects" className="nav-link">
-              <span className="nav-index">02</span> Work
-            </a>
-            <a href="#about" className="nav-link">
-              <span className="nav-index">03</span> About
-            </a>
-            <a href="#contact" className="nav-link">
-              <span className="nav-index">04</span> Contact
-            </a>
-          </nav>
+          <Dock
+            items={dockItems}
+            panelHeight={56}
+            baseItemSize={40}
+            magnification={60}
+            distance={150}
+          />
         </div>
       </header>
 

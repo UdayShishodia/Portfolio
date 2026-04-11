@@ -145,36 +145,6 @@ strong {
   color: var(--color-text-muted);
 }
 
-.text-sm {
-  font-size: 0.875rem;
-}
-
-.text-xs {
-  font-size: 0.75rem;
-}
-
-/* Simple tag/label style – for roles/tech stacks, etc. */
-.tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.1rem 0.55rem;
-  border-radius: 999px;
-  border: 1px solid rgba(156, 163, 175, 0.4);
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--color-text-muted);
-}
-
-/* Horizontal rule variant for dividing content blocks */
-.rule {
-  width: 100%;
-  border: none;
-  border-top: 1px solid var(--color-border-subtle);
-  margin-block: 2rem;
-}
-
 /* Basic button primitive – extended in App.alt.css */
 .btn {
   display: inline-flex;
@@ -198,13 +168,6 @@ strong {
 }
 
 /* Use .btn-primary and .btn-ghost in App.alt.css for specifics */
-
-/* Simple layout utility for stacked vertical rhythm */
-.stack {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
 
 /* ===============
    Media Queries

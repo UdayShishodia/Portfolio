@@ -276,6 +276,18 @@
 }
 
 /* ======================
+   Work page — ScrollStack wrapper
+   ====================== */
+
+.work-stack-wrapper {
+  position: relative;
+  height: 80vh;
+  min-height: 32rem;
+  max-width: 70rem;
+  margin: 0 auto;
+}
+
+/* ======================
    About section
    ====================== */
 

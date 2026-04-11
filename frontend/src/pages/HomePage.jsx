@@ -47,9 +47,11 @@ export default function HomePage() {
             I&apos;m currently studying Software
             Development at NBCC and have experience as a Support Analyst at
             Atlantic Lottery Corporation and as a Software Developer Intern
-            at TinyTera. I&apos;ve worked with React, Tailwind, ASP.NET
-            Core, SQL Server, and classic HTML/CSS/JS to build and maintain
-            web applications for real users.
+            at TinyTera, working with React, Tailwind, ASP.NET Core, and
+            SQL Server to build and maintain web applications for real
+            users. Most recently, I won 1st place at Hack4Change 2026 with
+            CommonGround — a real-time donation coordination platform for
+            Moncton&apos;s homeless-serving organizations.
           </p>
 
           <div className="hero-actions">
@@ -83,6 +85,13 @@ export default function HomePage() {
             <div className="hero-aside-title">Currently</div>
 
             <div className="hero-aside-row">
+              <span className="hero-aside-label">Latest win</span>
+              <span className="hero-aside-value">
+                1st · Hack4Change 2026 · CommonGround
+              </span>
+            </div>
+
+            <div className="hero-aside-row">
               <span className="hero-aside-label">Program</span>
               <span className="hero-aside-value">
                 IT – Software Development, NBCC
@@ -90,16 +99,9 @@ export default function HomePage() {
             </div>
 
             <div className="hero-aside-row">
-              <span className="hero-aside-label">Recent roles</span>
-              <span className="hero-aside-value">
-                Support Analyst · Developer Intern
-              </span>
-            </div>
-
-            <div className="hero-aside-row">
               <span className="hero-aside-label">Core stack</span>
               <span className="hero-aside-value">
-                React · ASP.NET Core · SQL Server
+                React · Node.js · ASP.NET Core
               </span>
             </div>
           </div>

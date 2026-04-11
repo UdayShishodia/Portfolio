@@ -25,12 +25,10 @@ export default function WorkPage() {
             <ScrollStackItem>
               <div className="stack-card-eyebrow">Personal · Full-Stack</div>
               <h3 className="stack-card-title">
-                blog.udayshishodia.org — Writing &amp; Notes Platform
+                udayshishodia.org — Portfolio Website
               </h3>
               <p className="stack-card-description">
-                Designed and shipped a full-stack blog from scratch: typed
-                React front end, secured REST API, Markdown-driven
-                authoring flow, and deployment pipeline.
+                A multi-page personal portfolio showcasing my experience, projects, and contact info. Built as a React Router app with four dedicated pages (Home, Work, About, Contact), a warm off-white editorial theme, and custom animated UI pieces: a macOS-style Dock nav, a cursor-reactive TextPressure hero headline, a tilt-on-hover profile card.
               </p>
               <div className="stack-card-tech">
                 React 18 · TypeScript · ASP.NET Core 8 · EF Core · SQL Server · JWT

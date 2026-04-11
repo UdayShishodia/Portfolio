@@ -1,6 +1,5 @@
 // src/App.jsx
 import './css/app.css';
-import { VscHome, VscCode, VscAccount, VscMail } from 'react-icons/vsc';
 import Dock from './components/Dock';
 
 function App() {
@@ -11,10 +10,10 @@ function App() {
   };
 
   const dockItems = [
-    { icon: <VscHome size={18} />, label: 'Home', onClick: () => scrollToId('home') },
-    { icon: <VscCode size={18} />, label: 'Work', onClick: () => scrollToId('projects') },
-    { icon: <VscAccount size={18} />, label: 'About', onClick: () => scrollToId('about') },
-    { icon: <VscMail size={18} />, label: 'Contact', onClick: () => scrollToId('contact') },
+    { icon: 'Home',    onClick: () => scrollToId('home') },
+    { icon: 'Work',    onClick: () => scrollToId('projects') },
+    { icon: 'About',   onClick: () => scrollToId('about') },
+    { icon: 'Contact', onClick: () => scrollToId('contact') },
   ];
 
   return (
@@ -22,19 +21,12 @@ function App() {
       {/* HEADER */}
       <header className="app-header">
         <div className="app-header-inner container">
-          <div className="brand">
-            <span className="brand-name">UDAY SHISHODIA</span>
-            <span className="brand-tagline">
-              SOFTWARE DEVELOPMENT · MONCTON, NB
-            </span>
-          </div>
-
           <Dock
             items={dockItems}
-            panelHeight={56}
-            baseItemSize={40}
-            magnification={60}
-            distance={150}
+            panelHeight={52}
+            baseItemSize={36}
+            magnification={52}
+            distance={180}
           />
         </div>
       </header>

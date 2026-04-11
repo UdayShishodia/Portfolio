@@ -3,9 +3,28 @@ import Lenis from 'lenis';
 
 import './ScrollStack.css';
 
-export const ScrollStackItem = ({ children, itemClassName = '' }) => (
-  <div className={`scroll-stack-card ${itemClassName}`.trim()}>{children}</div>
-);
+export const ScrollStackItem = ({ children, itemClassName = '', onClick }) => {
+  const isClickable = typeof onClick === 'function';
+  const handleKeyDown = (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      onClick(event);
+    }
+  };
+  return (
+    <div
+      className={`scroll-stack-card ${isClickable ? 'scroll-stack-card--clickable' : ''} ${itemClassName}`
+        .replace(/\s+/g, ' ')
+        .trim()}
+      onClick={onClick}
+      onKeyDown={isClickable ? handleKeyDown : undefined}
+      role={isClickable ? 'button' : undefined}
+      tabIndex={isClickable ? 0 : undefined}
+    >
+      {children}
+    </div>
+  );
+};
 
 const ScrollStack = ({
   children,

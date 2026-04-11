@@ -15,18 +15,19 @@
 }
 
 .scroll-stack-inner {
-  padding-top: 20vh;
+  padding-top: 8vh;
   padding-inline: 1.5rem;
   padding-bottom: 50rem;
-  min-height: 100vh;
+  min-height: 100%;
 }
 
 .scroll-stack-card {
   position: relative;
   width: 100%;
   max-width: 60rem;
+  min-height: 22rem;
   margin: 0 auto;
-  padding: 2.5rem 3rem;
+  padding: 3rem 3rem;
   border-radius: var(--radius-lg);
   background-color: var(--color-paper);
   border: 1px solid var(--color-border-subtle);
@@ -35,7 +36,8 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  justify-content: center;
+  gap: 1.1rem;
   transform-origin: top center;
   will-change: transform, filter;
 }

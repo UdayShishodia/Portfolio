@@ -200,7 +200,22 @@
    ====================== */
 
 .projects {
-  background: var(--color-bg-alt);
+  position: relative;
+  background: var(--color-bg);
+  overflow: hidden;
+  padding-block: 2rem 2.5rem;
+}
+
+.work-dot-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.work-container {
+  position: relative;
+  z-index: 1;
 }
 
 .project-list {
@@ -281,8 +296,9 @@
 
 .work-header {
   max-width: 70rem;
-  margin: 0 auto 1.75rem;
+  margin: 0 auto 1.25rem;
   padding-inline: 0.5rem;
+  text-align: center;
 }
 
 .work-header-title {
@@ -297,12 +313,13 @@
   font-size: 1rem;
   color: var(--color-text-muted);
   max-width: 38rem;
+  margin: 0 auto;
 }
 
 .work-stack-wrapper {
   position: relative;
-  height: 70vh;
-  min-height: 30rem;
+  height: calc(100vh - 16rem);
+  min-height: 32rem;
   max-width: 70rem;
   margin: 0 auto;
 }

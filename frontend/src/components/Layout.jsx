@@ -1,22 +1,45 @@
-import { Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import { Outlet, useNavigate } from 'react-router-dom';
 
 import Dock from './Dock';
 import FadeContent from './FadeContent';
+import Particles from './Particles';
 
 export default function Layout() {
   const navigate = useNavigate();
-  const location = useLocation();
   const currentYear = new Date().getFullYear();
+  const [fadeKey, setFadeKey] = useState(0);
+
+  const go = (path) => {
+    setFadeKey((k) => k + 1);
+    navigate(path);
+  };
 
   const dockItems = [
-    { icon: 'Home',    onClick: () => navigate('/') },
-    { icon: 'Work',    onClick: () => navigate('/work') },
-    { icon: 'About',   onClick: () => navigate('/about') },
-    { icon: 'Contact', onClick: () => navigate('/contact') },
+    { icon: 'Home',    onClick: () => go('/') },
+    { icon: 'Work',    onClick: () => go('/work') },
+    { icon: 'About',   onClick: () => go('/about') },
+    { icon: 'Contact', onClick: () => go('/contact') },
   ];
 
   return (
     <div className="app">
+      <div className="app-particles" aria-hidden="true">
+        <Particles
+          particleCount={780}
+          particleSpread={5}
+          speed={0.09}
+          particleColors={['#000000']}
+          moveParticlesOnHover
+          particleHoverFactor={1}
+          alphaParticles={false}
+          particleBaseSize={100}
+          sizeRandomness={1}
+          cameraDistance={20}
+          disableRotation={false}
+        />
+      </div>
+
       <header className="app-header">
         <div className="app-header-inner container">
           <Dock
@@ -31,15 +54,19 @@ export default function Layout() {
       </header>
 
       <main className="app-main">
-        <FadeContent
-          key={location.pathname}
-          blur={true}
-          duration={2}
-          ease="bounce.out"
-          initialOpacity={0}
-        >
+        {fadeKey === 0 ? (
           <Outlet />
-        </FadeContent>
+        ) : (
+          <FadeContent
+            key={fadeKey}
+            blur={true}
+            duration={2}
+            ease="bounce.out"
+            initialOpacity={0}
+          >
+            <Outlet />
+          </FadeContent>
+        )}
       </main>
 
       <footer className="footer">

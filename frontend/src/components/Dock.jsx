@@ -41,7 +41,6 @@ function DockItem({
     <Motion.div
       ref={ref}
       style={{
-        width: size,
         height: size
       }}
       onHoverStart={() => isHovered.set(1)}
@@ -143,7 +142,7 @@ export default function Dock({
             baseItemSize={baseItemSize}
           >
             <DockIcon>{item.icon}</DockIcon>
-            <DockLabel>{item.label}</DockLabel>
+            {item.label != null && <DockLabel>{item.label}</DockLabel>}
           </DockItem>
         ))}
       </Motion.div>

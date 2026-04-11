@@ -1,101 +1,39 @@
+import { useNavigate } from 'react-router-dom';
+
 import ScrollStack, { ScrollStackItem } from '../components/ScrollStack';
+import { projects } from '../data/projects';
 
 export default function WorkPage() {
+  const navigate = useNavigate();
+
   return (
     <section id="projects" className="projects section">
       <div className="container">
+        <header className="work-header">
+          <h1 className="work-header-title">Portfolio</h1>
+          <p className="work-header-subtitle">
+            A list of my personal projects, some contracted work, and
+            fun little experiments.
+          </p>
+        </header>
+
         <div className="work-stack-wrapper">
           <ScrollStack>
-            <ScrollStackItem>
-              <div className="stack-card-eyebrow">Hackathon · 1st Place</div>
-              <h3 className="stack-card-title">
-                CommonGround — Hack4Change 2026
-              </h3>
-              <p className="stack-card-description">
-                Won 1st place building a real-time donation coordination
-                platform for Moncton&apos;s homeless-serving organizations.
-                Helps shelters post needs and donors respond in minutes
-                instead of days.
-              </p>
-              <div className="stack-card-tech">
-                Node.js · Express · MySQL · JWT
-              </div>
-            </ScrollStackItem>
-
-            <ScrollStackItem>
-              <div className="stack-card-eyebrow">Personal · Full-Stack</div>
-              <h3 className="stack-card-title">
-                blog.udayshishodia.org — Writing &amp; Notes Platform
-              </h3>
-              <p className="stack-card-description">
-                Designed and shipped a full-stack blog from scratch: typed
-                React front end, secured REST API, Markdown-driven
-                authoring flow, and deployment pipeline.
-              </p>
-              <div className="stack-card-tech">
-                React 18 · TypeScript · ASP.NET Core 8 · EF Core · SQL Server · JWT
-              </div>
-            </ScrollStackItem>
-
-            <ScrollStackItem>
-              <div className="stack-card-eyebrow">Internship</div>
-              <h3 className="stack-card-title">
-                Software Developer Intern — TinyTera
-              </h3>
-              <p className="stack-card-description">
-                Built client-facing web apps and internal CRUD APIs within
-                an existing design system. Focused on reusable components,
-                clear data models, and maintainable endpoints.
-              </p>
-              <div className="stack-card-tech">
-                React · Tailwind · ASP.NET Core · SQL Server · Git
-              </div>
-            </ScrollStackItem>
-
-            <ScrollStackItem>
-              <div className="stack-card-eyebrow">Co-op</div>
-              <h3 className="stack-card-title">
-                Support Analyst — Atlantic Lottery Corporation
-              </h3>
-              <p className="stack-card-description">
-                Provided technical support for internal users across
-                hardware, software, and network issues. Triaged tickets,
-                documented fixes, and collaborated with Agile teams.
-              </p>
-              <div className="stack-card-tech">
-                Jira · Confluence · ServiceNow · Agile
-              </div>
-            </ScrollStackItem>
-
-            <ScrollStackItem>
-              <div className="stack-card-eyebrow">Course Project</div>
-              <h3 className="stack-card-title">
-                Routing Blog Web Application
-              </h3>
-              <p className="stack-card-description">
-                Built a routed blog app with server-side rendering,
-                database-backed posts, and a small admin flow as part of
-                coursework at NBCC.
-              </p>
-              <div className="stack-card-tech">
-                ASP.NET Core MVC · EF Core · SQL Server · Razor · Bootstrap
-              </div>
-            </ScrollStackItem>
-
-            <ScrollStackItem>
-              <div className="stack-card-eyebrow">Term Project</div>
-              <h3 className="stack-card-title">
-                Recipe Management Web App
-              </h3>
-              <p className="stack-card-description">
-                End-of-term project: CRUD for recipes, categories, and
-                users, with form validation, search, and a responsive
-                Razor/Bootstrap UI.
-              </p>
-              <div className="stack-card-tech">
-                ASP.NET Core MVC · EF Core · SQL Server · Razor · Bootstrap
-              </div>
-            </ScrollStackItem>
+            {projects.map((project) => (
+              <ScrollStackItem
+                key={project.slug}
+                onClick={() => navigate(`/work/${project.slug}`)}
+              >
+                <div className="stack-card-eyebrow">{project.eyebrow}</div>
+                <h3 className="stack-card-title">{project.title}</h3>
+                <p className="stack-card-description">
+                  {project.shortDescription}
+                </p>
+                <div className="stack-card-tech">
+                  {project.tech.join(' · ')}
+                </div>
+              </ScrollStackItem>
+            ))}
           </ScrollStack>
         </div>
       </div>

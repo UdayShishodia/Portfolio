@@ -94,8 +94,15 @@
   height: 5rem;
 }
 
-.hero-title-line--primary {
+.hero-title-line:first-child {
   height: 6rem;
+}
+
+@media (max-width: 640px) {
+  .hero-title-line,
+  .hero-title-line:first-child {
+    height: 12vw;
+  }
 }
 
 .hero-subtitle {

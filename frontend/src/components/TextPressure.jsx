@@ -1,6 +1,10 @@
 // Component ported from https://codepen.io/JuanFuentes/full/rgXKGQ
 
-import { useEffect, useRef, useState, useMemo, useCallback } from 'react';
+import { useEffect, useLayoutEffect, useRef, useMemo, useCallback } from 'react';
+
+// Self-hosted variable font (weight + width axes), bundled by Vite so the
+// headline never depends on a third-party URL.
+import '@fontsource-variable/anybody/wdth.css';
 
 const dist = (a, b) => {
   const dx = b.x - a.x;
@@ -13,31 +17,27 @@ const getAttr = (distance, maxDist, minVal, maxVal) => {
   return Math.max(minVal, val + minVal);
 };
 
-const debounce = (func, delay) => {
-  let timeoutId;
-  return (...args) => {
-    clearTimeout(timeoutId);
-    timeoutId = setTimeout(() => {
-      func.apply(this, args);
-    }, delay);
-  };
+// Axis values for a character `distance` px away from the cursor. The minimums
+// keep distant letters readable instead of thinning out to hairlines.
+const getVariation = (distance, maxDist, { width, weight, italic }) => {
+  const wdth = width ? Math.floor(getAttr(distance, maxDist, 75, 150)) : 100;
+  const wght = weight ? Math.floor(getAttr(distance, maxDist, 400, 900)) : 400;
+  const ital = italic ? getAttr(distance, maxDist, 0, 1).toFixed(2) : '0';
+  return `'wght' ${wght}, 'wdth' ${wdth}, 'ital' ${ital}`;
 };
 
 const TextPressure = ({
-  text = 'Compressa',
-  fontFamily = 'Compressa VF',
-  fontUrl = 'https://res.cloudinary.com/dr6lvwubh/raw/upload/v1529908256/CompressaPRO-GX.woff2',
+  text = 'Pressure',
+  fontFamily = 'Anybody Variable',
   width = true,
   weight = true,
   italic = true,
   alpha = false,
   flex = true,
   stroke = false,
-  scale = false,
   textColor = '#FFFFFF',
   strokeColor = '#FF0000',
-  className = '',
-  minFontSize = 24
+  className = ''
 }) => {
   const containerRef = useRef(null);
   const titleRef = useRef(null);
@@ -45,10 +45,6 @@ const TextPressure = ({
 
   const mouseRef = useRef({ x: 0, y: 0 });
   const cursorRef = useRef({ x: 0, y: 0 });
-
-  const [fontSize, setFontSize] = useState(minFontSize);
-  const [scaleY, setScaleY] = useState(1);
-  const [lineHeight, setLineHeight] = useState(1);
 
   const chars = text.split('');
 
@@ -80,36 +76,57 @@ const TextPressure = ({
     };
   }, []);
 
-  const setSize = useCallback(() => {
-    if (!containerRef.current || !titleRef.current) return;
+  // Pick the largest font size at which the line still fits its container.
+  // The line is widest with the cursor at its centre, so measure that case:
+  // the text can then never overflow, wherever the cursor goes.
+  const fitText = useCallback(() => {
+    const title = titleRef.current;
+    const containerW = containerRef.current?.clientWidth;
+    if (!title || !containerW) return;
 
-    const { width: containerW, height: containerH } = containerRef.current.getBoundingClientRect();
+    const spans = spansRef.current.filter(Boolean);
+    const probeSize = 100;
+    title.style.fontSize = `${probeSize}px`;
 
-    let newFontSize = containerW / (chars.length / 2);
-    newFontSize = Math.max(newFontSize, minFontSize);
-
-    setFontSize(newFontSize);
-    setScaleY(1);
-    setLineHeight(1);
-
-    requestAnimationFrame(() => {
-      if (!titleRef.current) return;
-      const textRect = titleRef.current.getBoundingClientRect();
-
-      if (scale && textRect.height > 0) {
-        const yRatio = containerH / textRect.height;
-        setScaleY(yRatio);
-        setLineHeight(yRatio);
-      }
+    spans.forEach((span, i) => {
+      const position = (i + 0.5) / spans.length;
+      const d = Math.abs(position - 0.5) * containerW;
+      span.style.fontVariationSettings = getVariation(d, containerW / 2, {
+        width,
+        weight,
+        italic
+      });
     });
-  }, [chars.length, minFontSize, scale]);
 
-  useEffect(() => {
-    const debouncedSetSize = debounce(setSize, 100);
-    debouncedSetSize();
-    window.addEventListener('resize', debouncedSetSize);
-    return () => window.removeEventListener('resize', debouncedSetSize);
-  }, [setSize]);
+    const textW = spans.reduce(
+      (total, span) => total + span.getBoundingClientRect().width,
+      0
+    );
+    if (textW > 0) {
+      title.style.fontSize = `${(containerW / textW) * probeSize * 0.97}px`;
+    }
+  }, [width, weight, italic]);
+
+  useLayoutEffect(() => {
+    let cancelled = false;
+    fitText();
+
+    const observer = new ResizeObserver(fitText);
+    observer.observe(containerRef.current);
+
+    // Re-fit once the real font has replaced the fallback.
+    document.fonts
+      .load(`16px "${fontFamily}"`, text)
+      .then(() => {
+        if (!cancelled) fitText();
+      })
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+    };
+  }, [fitText, fontFamily, text]);
 
   useEffect(() => {
     let rafId;
@@ -132,12 +149,13 @@ const TextPressure = ({
 
           const d = dist(mouseRef.current, charCenter);
 
-          const wdth = width ? Math.floor(getAttr(d, maxDist, 5, 200)) : 100;
-          const wght = weight ? Math.floor(getAttr(d, maxDist, 100, 900)) : 400;
-          const italVal = italic ? getAttr(d, maxDist, 0, 1).toFixed(2) : '0';
           const alphaVal = alpha ? getAttr(d, maxDist, 0, 1).toFixed(2) : '1';
 
-          const newFontVariationSettings = `'wght' ${wght}, 'wdth' ${wdth}, 'ital' ${italVal}`;
+          const newFontVariationSettings = getVariation(d, maxDist, {
+            width,
+            weight,
+            italic
+          });
 
           if (span.style.fontVariationSettings !== newFontVariationSettings) {
             span.style.fontVariationSettings = newFontVariationSettings;
@@ -158,12 +176,6 @@ const TextPressure = ({
   const styleElement = useMemo(() => {
     return (
       <style>{`
-        @font-face {
-          font-family: '${fontFamily}';
-          src: url('${fontUrl}');
-          font-style: normal;
-        }
-
         .text-pressure-flex {
           display: flex;
           justify-content: space-between;
@@ -189,7 +201,7 @@ const TextPressure = ({
         }
       `}</style>
     );
-  }, [fontFamily, fontUrl, textColor, strokeColor]);
+  }, [textColor, strokeColor]);
 
   const dynamicClassName = [
     className,
@@ -202,6 +214,7 @@ const TextPressure = ({
   return (
     <div
       ref={containerRef}
+      aria-hidden="true"
       style={{
         position: 'relative',
         width: '100%',
@@ -210,16 +223,13 @@ const TextPressure = ({
       }}
     >
       {styleElement}
-      <h1
+      <div
         ref={titleRef}
         className={`text-pressure-title ${dynamicClassName}`}
         style={{
           fontFamily,
           textTransform: 'uppercase',
-          fontSize: fontSize,
-          lineHeight,
-          transform: `scale(1, ${scaleY})`,
-          transformOrigin: 'center top',
+          lineHeight: 1,
           margin: 0,
           textAlign: 'center',
           userSelect: 'none',
@@ -237,13 +247,14 @@ const TextPressure = ({
             data-char={char}
             style={{
               display: 'inline-block',
+              whiteSpace: 'pre',
               color: stroke ? undefined : textColor
             }}
           >
             {char}
           </span>
         ))}
-      </h1>
+      </div>
     </div>
   );
 };

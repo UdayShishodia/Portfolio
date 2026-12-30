@@ -1,58 +1,92 @@
-import { Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
+import {
+  Link,
+  NavLink,
+  Outlet,
+  ScrollRestoration,
+  useLocation,
+} from 'react-router-dom';
 
-import Dock from './Dock';
-import FadeContent from './FadeContent';
+import { getProject } from '../data/projects';
+import { EMAIL, GITHUB, LINKEDIN } from '../data/contact';
+
+const GROUNDS = {
+  '/': 'pink',
+  '/work': 'ink',
+  '/about': 'yellow',
+  '/contact': 'green',
+};
+
+function groundFor(pathname) {
+  const path = pathname.replace(/\/+$/, '') || '/';
+  const project = getProject(path.replace('/work/', ''));
+  return project?.color ?? GROUNDS[path] ?? 'pink';
+}
 
 export default function Layout() {
-  const navigate = useNavigate();
-  const location = useLocation();
-  const currentYear = new Date().getFullYear();
+  const { pathname } = useLocation();
+  const site = useRef(null);
+  const main = useRef(null);
+  const lastPath = useRef(pathname);
 
-  const dockItems = [
-    { icon: 'Home',    onClick: () => navigate('/') },
-    { icon: 'Work',    onClick: () => navigate('/work') },
-    { icon: 'About',   onClick: () => navigate('/about') },
-    { icon: 'Contact', onClick: () => navigate('/contact') },
-  ];
+  // Paint the phone browser bar to match the page.
+  useEffect(() => {
+    const { backgroundColor } = getComputedStyle(site.current);
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', backgroundColor);
+  }, [pathname]);
+
+  // Move keyboard and screen reader focus to the new page after a link.
+  useEffect(() => {
+    if (lastPath.current === pathname) return;
+    lastPath.current = pathname;
+    main.current?.focus({ preventScroll: true });
+  }, [pathname]);
 
   return (
-    <div className="app">
-      <header className="app-header">
-        <div className="app-header-inner container">
-          <Dock
-            items={dockItems}
-            panelHeight={64}
-            baseItemSize={44}
-            magnification={72}
-            distance={100}
-            dockHeight={84}
-          />
-        </div>
+    <div ref={site} className={`site paint-${groundFor(pathname)}`}>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+
+      <header className="site-header">
+        <Link to="/" className="site-name">
+          Uday Shishodia
+        </Link>
+        <nav aria-label="Main">
+          <NavLink to="/" end className="nav-home">
+            Home
+          </NavLink>
+          <NavLink to="/work">Work</NavLink>
+          <NavLink to="/about">About</NavLink>
+          <NavLink to="/contact">Contact</NavLink>
+        </nav>
       </header>
 
-      <main className="app-main">
-        <FadeContent
-          key={location.pathname}
-          blur={true}
-          duration={2}
-          ease="bounce.out"
-          initialOpacity={0}
-        >
-          <Outlet />
-        </FadeContent>
+      <main id="main" ref={main} tabIndex={-1}>
+        <Outlet />
       </main>
 
-      <footer className="footer">
-        <div className="container footer-inner">
-          <div>© {currentYear} Uday Shishodia</div>
-          <div className="footer-meta">
-            <span>Moncton · New Brunswick</span>
-            <span className="text-muted">
-              IT – Software Development · NBCC
-            </span>
-          </div>
-        </div>
+      <footer className="site-footer paint-ink">
+        <p>
+          Uday Shishodia, Moncton, New Brunswick
+          <br />© {new Date().getFullYear()}
+        </p>
+        <ul>
+          <li>
+            <a href={`mailto:${EMAIL}`}>Email</a>
+          </li>
+          <li>
+            <a href={LINKEDIN}>LinkedIn</a>
+          </li>
+          <li>
+            <a href={GITHUB}>GitHub</a>
+          </li>
+        </ul>
       </footer>
+
+      <ScrollRestoration />
     </div>
   );
 }

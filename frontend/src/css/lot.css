@@ -1,0 +1,261 @@
+/*
+ * A lot is a row of leaning bays that runs off both sides of the screen.
+ * The row is skewed as one piece and each bay's content is skewed back.
+ * --dir is 1 for the usual lean and -1 for the row facing it.
+ */
+.lot {
+  --dir: 1;
+  --lot-height: clamp(360px, 53vh, 620px);
+  --reach: calc(var(--lot-height) * var(--drift));
+  overflow: hidden;
+}
+
+.lot--flip {
+  --dir: -1;
+}
+
+.lot-row {
+  display: flex;
+  height: var(--lot-height);
+  margin-inline: calc(var(--reach) * -1 - 2px);
+  transform: skewX(calc(var(--slant) * -1 * var(--dir)));
+}
+
+.bay {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.bay + .bay {
+  border-left: var(--line) solid var(--white);
+}
+
+.bay:first-child {
+  flex-grow: 1.18;
+}
+
+.bay:last-child {
+  flex-grow: 1.18;
+}
+
+.bay-inner {
+  container-type: inline-size;
+  position: relative;
+  display: block;
+  height: 100%;
+  transform: skewX(calc(var(--slant) * var(--dir)));
+}
+
+.bay:focus-visible {
+  outline: 6px solid var(--text);
+  outline-offset: -14px;
+}
+
+.lot--bottom .bay:first-child {
+  flex-grow: 1.35;
+}
+
+.bay-photo {
+  position: absolute;
+  inset: 0 calc(var(--reach) * -1);
+  width: calc(100% + var(--reach) * 2);
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bay-label {
+  position: absolute;
+  left: 0;
+  bottom: 24px;
+  padding-inline: clamp(12px, 1.6vw, 24px);
+}
+
+.bay:first-child .bay-label {
+  left: var(--reach);
+  padding-left: var(--gutter);
+}
+
+.bay .bay-inner .bay-photo + .bay-label {
+  padding: 14px 20px;
+  margin-left: 24px;
+  background: var(--ground);
+}
+
+.bay-name {
+  display: block;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  font-size: clamp(1.75rem, 3.2vw, 3.375rem);
+}
+
+.bay-line {
+  display: block;
+  margin-top: 8px;
+  font-size: clamp(1rem, 1.5vw, 1.375rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* The row facing the other way has its words on top. */
+.lot--bottom .bay-label {
+  top: 26px;
+  bottom: auto;
+}
+
+/* The free one */
+.bay--free .bay-inner {
+  padding: clamp(28px, 5vh, 56px) calc(var(--reach) + 20px) 0 calc(var(--reach) + 12px);
+}
+
+.lot--flip .bay--free .bay-inner {
+  padding-left: 24px;
+}
+
+.free-title {
+  font-size: clamp(2.5rem, 6vw, 5.75rem);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+
+.free-text {
+  margin: 18px 0 22px;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  font-weight: 600;
+  max-width: 24ch;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bay:hover .bay-name,
+  .bay:focus-visible .bay-name {
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.12em;
+  }
+}
+
+/* Phones and small tablets: bays stack as leaning rows. */
+@media (max-width: 899px) {
+  .lot {
+    --tilt: -5deg;
+    --rise: 4.4vw;
+  }
+
+  .lot--flip {
+    --dir: 1;
+  }
+
+  .lot-row {
+    flex-direction: column;
+    height: auto;
+    margin: calc(var(--rise) * -1 - 2px) 0;
+    transform: skewY(var(--tilt));
+  }
+
+  .bay,
+  .bay:first-child,
+  .bay:last-child {
+    flex: none;
+    height: 136px;
+  }
+
+  .bay:first-child,
+  .bay:last-child {
+    height: calc(136px + var(--rise));
+  }
+
+  .bay + .bay {
+    border-left: 0;
+    border-top: 14px solid var(--white);
+  }
+
+  .bay-inner {
+    transform: skewY(calc(var(--tilt) * -1));
+  }
+
+  .bay-photo {
+    inset: calc(var(--rise) * -1) 0;
+    width: 100%;
+    height: calc(100% + var(--rise) * 2);
+  }
+
+  .bay-label,
+  .bay:first-child .bay-label,
+  .lot--bottom .bay-label {
+    top: auto;
+    left: 0;
+    bottom: 20px;
+    padding-inline: var(--gutter) 0;
+    max-width: 100%;
+  }
+
+  .bay-line {
+    margin-top: 4px;
+  }
+
+  .bay.bay--free {
+    height: auto;
+    padding-bottom: calc(var(--rise) * 2 + 28px);
+  }
+
+  .bay--free .bay-inner,
+  .lot--flip .bay--free .bay-inner {
+    padding: calc(var(--rise) + 6px) var(--gutter) 0;
+    height: auto;
+  }
+
+  .free-title {
+    font-size: clamp(3rem, 14vw, 5rem);
+  }
+
+  .free-text {
+    margin: 10px 0 14px;
+  }
+
+  /* The last row is taller so its straight bottom edge clears the words. */
+  .lot--jobs .bay:last-child .bay-label,
+  .stops .bay:last-child .bay-label {
+    bottom: calc(20px + var(--rise));
+  }
+}
+
+/* A clicked bay widens into its project page. */
+::view-transition-group(bay) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease-in-out);
+}
+
+/* One picture stretches; cross-fading two would show doubled words. */
+::view-transition-old(bay) {
+  display: none;
+}
+
+::view-transition-new(bay) {
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+  overflow: clip;
+  animation: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 240ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-group(bay) {
+    animation-duration: 1ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+  }
+}

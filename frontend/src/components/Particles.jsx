@@ -180,8 +180,13 @@ const Particles = ({
     let lastTime = performance.now();
     let elapsed = 0;
 
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
     const update = (t) => {
-      animationFrameId = requestAnimationFrame(update);
+      // With reduced motion the dots are drawn once and stay still.
+      if (!reduceMotion) animationFrameId = requestAnimationFrame(update);
       const delta = t - lastTime;
       lastTime = t;
       elapsed += delta * speed;

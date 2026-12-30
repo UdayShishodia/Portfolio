@@ -5,6 +5,9 @@ import Dock from './Dock';
 import FadeContent from './FadeContent';
 import Particles from './Particles';
 
+// Warm greys, close to the page background, so text always stays in front.
+const PARTICLE_COLORS = ['#b9b3a4', '#c9c3b5'];
+
 export default function Layout() {
   const navigate = useNavigate();
   const currentYear = new Date().getFullYear();
@@ -26,13 +29,12 @@ export default function Layout() {
     <div className="app">
       <div className="app-particles" aria-hidden="true">
         <Particles
-          particleCount={500}
+          particleCount={140}
           particleSpread={7}
-          speed={0.09}
-          particleColors={['#000000']}
-          moveParticlesOnHover={true}
-          particleHoverFactor={2}
-          alphaParticles={false}
+          speed={0.05}
+          particleColors={PARTICLE_COLORS}
+          moveParticlesOnHover={false}
+          alphaParticles
           particleBaseSize={100}
           sizeRandomness={1}
           cameraDistance={30}

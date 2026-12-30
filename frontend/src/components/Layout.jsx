@@ -26,16 +26,16 @@ export default function Layout() {
     <div className="app">
       <div className="app-particles" aria-hidden="true">
         <Particles
-          particleCount={780}
-          particleSpread={5}
+          particleCount={500}
+          particleSpread={7}
           speed={0.09}
           particleColors={['#000000']}
-          moveParticlesOnHover
-          particleHoverFactor={1}
+          moveParticlesOnHover={true}
+          particleHoverFactor={2}
           alphaParticles={false}
           particleBaseSize={100}
           sizeRandomness={1}
-          cameraDistance={20}
+          cameraDistance={30}
           disableRotation={false}
         />
       </div>

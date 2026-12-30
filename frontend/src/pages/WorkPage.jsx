@@ -1,42 +1,53 @@
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
-import ScrollStack, { ScrollStackItem } from '../components/ScrollStack';
+import Bay from '../components/Bay';
+import FreeBay from '../components/FreeBay';
+import usePageTitle from '../hooks/usePageTitle';
 import { projects } from '../data/projects';
 
 export default function WorkPage() {
-  const navigate = useNavigate();
+  usePageTitle('Work');
 
   return (
-    <section id="projects" className="projects section section--no-border">
-      <div className="container work-container">
-        <header className="work-header">
-          <h1 className="work-header-title">Portfolio</h1>
-          <p className="work-header-subtitle">
-            A list of my personal projects, some contracted work, and
-            fun little experiments.
-          </p>
-        </header>
-
-        <div className="work-stack-wrapper">
-          <ScrollStack>
-            {projects.map((project) => (
-              <ScrollStackItem
-                key={project.slug}
-                onClick={() => navigate(`/work/${project.slug}`)}
-              >
-                <div className="stack-card-eyebrow">{project.eyebrow}</div>
-                <h3 className="stack-card-title">{project.title}</h3>
-                <p className="stack-card-description">
-                  {project.shortDescription}
-                </p>
-                <div className="stack-card-tech">
-                  {project.tech.join(' · ')}
-                </div>
-              </ScrollStackItem>
+    <>
+      <div className="full-lot">
+        <div className="lane wrap">
+          <h1>Work</h1>
+          <p>My two main projects, two jobs and this website.</p>
+        </div>
+        <div className="lot lot--top">
+          <div className="lot-row">
+            {projects.slice(0, 3).map((project) => (
+              <Bay key={project.slug} project={project} />
             ))}
-          </ScrollStack>
+          </div>
+        </div>
+        <div className="lot lot--bottom lot--flip">
+          <div className="lot-row">
+            {projects.slice(3).map((project) => (
+              <Bay key={project.slug} project={project} />
+            ))}
+            <FreeBay asLink />
+          </div>
         </div>
       </div>
-    </section>
+
+      <section className="index paint-white">
+        <div className="wrap">
+          <h2>Everything in one list</h2>
+          <ul>
+            {projects.map((project) => (
+              <li key={project.slug}>
+                <Link to={`/work/${project.slug}`}>
+                  <span className="index-name">{project.name}</span>
+                  <span>{project.summary}</span>
+                  <span className="index-role">{project.role}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </>
   );
 }

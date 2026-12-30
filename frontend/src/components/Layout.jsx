@@ -1,87 +1,92 @@
-import { useState } from 'react';
-import { Outlet, useNavigate } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
+import {
+  Link,
+  NavLink,
+  Outlet,
+  ScrollRestoration,
+  useLocation,
+} from 'react-router-dom';
 
-import Dock from './Dock';
-import FadeContent from './FadeContent';
-import Particles from './Particles';
+import { getProject } from '../data/projects';
+import { EMAIL, GITHUB, LINKEDIN } from '../data/contact';
 
-// Warm greys, close to the page background, so text always stays in front.
-const PARTICLE_COLORS = ['#b9b3a4', '#c9c3b5'];
+const GROUNDS = {
+  '/': 'pink',
+  '/work': 'ink',
+  '/about': 'yellow',
+  '/contact': 'green',
+};
+
+function groundFor(pathname) {
+  const path = pathname.replace(/\/+$/, '') || '/';
+  const project = getProject(path.replace('/work/', ''));
+  return project?.color ?? GROUNDS[path] ?? 'pink';
+}
 
 export default function Layout() {
-  const navigate = useNavigate();
-  const currentYear = new Date().getFullYear();
-  const [fadeKey, setFadeKey] = useState(0);
+  const { pathname } = useLocation();
+  const site = useRef(null);
+  const main = useRef(null);
+  const lastPath = useRef(pathname);
 
-  const go = (path) => {
-    setFadeKey((k) => k + 1);
-    navigate(path);
-  };
+  // Paint the phone browser bar to match the page.
+  useEffect(() => {
+    const { backgroundColor } = getComputedStyle(site.current);
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', backgroundColor);
+  }, [pathname]);
 
-  const dockItems = [
-    { icon: 'Home',    onClick: () => go('/') },
-    { icon: 'Work',    onClick: () => go('/work') },
-    { icon: 'About',   onClick: () => go('/about') },
-    { icon: 'Contact', onClick: () => go('/contact') },
-  ];
+  // Move keyboard and screen reader focus to the new page after a link.
+  useEffect(() => {
+    if (lastPath.current === pathname) return;
+    lastPath.current = pathname;
+    main.current?.focus({ preventScroll: true });
+  }, [pathname]);
 
   return (
-    <div className="app">
-      <div className="app-particles" aria-hidden="true">
-        <Particles
-          particleCount={140}
-          particleSpread={7}
-          speed={0.05}
-          particleColors={PARTICLE_COLORS}
-          moveParticlesOnHover={false}
-          alphaParticles
-          particleBaseSize={100}
-          sizeRandomness={1}
-          cameraDistance={30}
-          disableRotation={false}
-        />
-      </div>
+    <div ref={site} className={`site paint-${groundFor(pathname)}`}>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
 
-      <header className="app-header">
-        <div className="app-header-inner container">
-          <Dock
-            items={dockItems}
-            panelHeight={64}
-            baseItemSize={44}
-            magnification={72}
-            distance={100}
-            dockHeight={84}
-          />
-        </div>
+      <header className="site-header">
+        <Link to="/" className="site-name">
+          Uday Shishodia
+        </Link>
+        <nav aria-label="Main">
+          <NavLink to="/" end className="nav-home">
+            Home
+          </NavLink>
+          <NavLink to="/work">Work</NavLink>
+          <NavLink to="/about">About</NavLink>
+          <NavLink to="/contact">Contact</NavLink>
+        </nav>
       </header>
 
-      <main className="app-main">
-        {fadeKey === 0 ? (
-          <Outlet />
-        ) : (
-          <FadeContent
-            key={fadeKey}
-            blur={true}
-            duration={2}
-            ease="bounce.out"
-            initialOpacity={0}
-          >
-            <Outlet />
-          </FadeContent>
-        )}
+      <main id="main" ref={main} tabIndex={-1}>
+        <Outlet />
       </main>
 
-      <footer className="footer">
-        <div className="container footer-inner">
-          <div>© {currentYear} Uday Shishodia</div>
-          <div className="footer-meta">
-            <span>Moncton · New Brunswick</span>
-            <span className="text-muted">
-              IT – Software Development · NBCC
-            </span>
-          </div>
-        </div>
+      <footer className="site-footer paint-ink">
+        <p>
+          Uday Shishodia, Moncton, New Brunswick
+          <br />© {new Date().getFullYear()}
+        </p>
+        <ul>
+          <li>
+            <a href={`mailto:${EMAIL}`}>Email</a>
+          </li>
+          <li>
+            <a href={LINKEDIN}>LinkedIn</a>
+          </li>
+          <li>
+            <a href={GITHUB}>GitHub</a>
+          </li>
+        </ul>
       </footer>
+
+      <ScrollRestoration />
     </div>
   );
 }

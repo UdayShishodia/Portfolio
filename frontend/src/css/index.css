@@ -1,10 +1,32 @@
-/* index.alt.css */
-/* ================================
-   Global theme & base styling
-   Inspired by: CHRLS, Zünc, Bleibtgleich, Webisoft
-   ================================= */
+:root {
+  /* Road paint. Green always means free, so projects never use it. */
+  --pink: #ff9ecb;
+  --cobalt: #2b3bff;
+  --orange: #ff6a3d;
+  --yellow: #ffcb2e;
+  --sky: #9fd6ff;
+  --lilac: #cbb8ff;
+  --green: #17c26b;
+  --ink: #1c0f2e;
+  --white: #ffffff;
 
-/* --- Reset-ish base --- */
+  --slant: 14deg;
+  /* Half the sideways drift of a leaning line, per unit of height. */
+  --drift: 0.1247;
+  --line: clamp(14px, 2.4vw, 36px);
+  --gutter: clamp(20px, 4vw, 56px);
+  --section: clamp(72px, 10vw, 144px);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  font-family: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  font-size: 100%;
+  line-height: 1.45;
+  font-weight: 500;
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+}
 
 *,
 *::before,
@@ -12,186 +34,254 @@
   box-sizing: border-box;
 }
 
-html,
-body {
-  margin: 0;
-  padding: 0;
-  min-height: 100%;
-}
-
-/* --- Global variables – tweak to change the whole vibe --- */
-:root {
-  /* Colors */
-  --color-bg: #f5f3ee;          /* warm off-white background */
-  --color-bg-alt: #ece8de;      /* subtle section contrast */
-  --color-paper: #fdfbf6;       /* for hero card / content blocks */
-
-  --color-text: #111827;        /* near-black */
-  --color-text-muted: #6b7280;  /* slate grey for secondary copy */
-  --color-border-subtle: #e5e5e0;
-
-  --color-accent: #16a34a;      /* primary accent – fresh green */
-  --color-accent-soft: #bbf7d0; /* soft green background */
-  --color-accent-alt: #f97316;  /* secondary accent – warm orange */
-
-  /* Typography */
-  --font-display: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-
-  /* Sizing & scale */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 18px;
-
-  --shadow-soft: 0 18px 35px rgba(15, 23, 42, 0.18);
-
-  --container-width: 1120px;
-  --gutter: 1.5rem;
-
-  /* Transitions */
-  --transition-fast: 150ms ease-out;
-  --transition-med: 200ms ease-out;
-}
-
-/* --- Base document styles --- */
-
-body {
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--color-text);
-  background:
-    radial-gradient(circle at 0% 0%, rgba(22, 163, 74, 0.08), transparent 55%),
-    radial-gradient(circle at 100% 100%, rgba(249, 115, 22, 0.08), transparent 55%),
-    var(--color-bg);
-}
-
-/* smoother scrolling for section jumps */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Remove default link styling – we style them intentionally */
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
-
-/* --- Global typography scale --- */
-
+body,
 h1,
 h2,
 h3,
-h4 {
-  font-family: var(--font-display);
-  font-weight: 600;
+p,
+ul,
+ol,
+dl,
+dd {
   margin: 0;
-  letter-spacing: -0.03em;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+body {
+  background: var(--ink);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.2em;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.75rem, 7.4vw, 6.75rem);
+  letter-spacing: -0.04em;
+}
+
+h2 {
+  font-size: clamp(2.125rem, 4.6vw, 4.25rem);
 }
 
 p {
-  margin: 0;
+  max-width: 62ch;
+  text-wrap: pretty;
 }
 
-strong {
-  font-weight: 600;
+/* Every coloured surface sets its own ground, text and focus colour. */
+.paint-pink { --ground: var(--pink); --text: var(--ink); }
+.paint-orange { --ground: var(--orange); --text: var(--ink); }
+.paint-yellow { --ground: var(--yellow); --text: var(--ink); }
+.paint-sky { --ground: var(--sky); --text: var(--ink); }
+.paint-lilac { --ground: var(--lilac); --text: var(--ink); }
+.paint-green { --ground: var(--green); --text: var(--ink); }
+.paint-white { --ground: var(--white); --text: var(--ink); }
+.paint-cobalt { --ground: var(--cobalt); --text: var(--white); }
+.paint-ink { --ground: var(--ink); --text: var(--white); }
+
+[class*='paint-'] {
+  background-color: var(--ground);
+  color: var(--text);
 }
 
-/* --- Utilities & layout helpers --- */
+:focus-visible {
+  outline: 4px solid currentColor;
+  outline-offset: 4px;
+}
 
-/* Constrains content width */
-.container {
-  width: min(var(--container-width), 100% - 2 * var(--gutter));
+main:focus {
+  outline: none;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--yellow);
+}
+
+.paint-ink ::selection {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1680px;
   margin-inline: auto;
+  padding-inline: var(--gutter);
 }
 
-/* Section wrapper with vertical spacing & subtle divider */
-.section {
-  padding-block: clamp(3rem, 6vw, 4.5rem);
-  border-bottom: 1px solid var(--color-border-subtle);
-}
-
-/* Last section can opt-out of border if desired using .section--no-border */
-.section.section--no-border {
-  border-bottom: none;
-}
-
-/* Section heading with optional eyebrow label */
-.section-header {
-  margin-bottom: 1.75rem;
-}
-
-.section-eyebrow {
-  font-family: var(--font-display);
-  font-size: 0.75rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-  margin-bottom: 0.25rem;
-}
-
-.section-title {
-  font-size: clamp(1.5rem, 2.4vw, 2rem);
-}
-
-/* Available to screen readers and search engines, not shown on screen */
 .visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
-  margin: -1px;
-  padding: 0;
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-  border: 0;
 }
 
-/* Helper text styles */
-.text-muted {
-  color: var(--color-text-muted);
+.skip-link {
+  position: absolute;
+  z-index: 10;
+  top: 12px;
+  left: 12px;
+  padding: 12px 18px;
+  background: var(--ink);
+  color: var(--white);
+  transform: translateY(-200%);
 }
 
-/* Basic button primitive – extended in App.alt.css */
-.btn {
-  display: inline-flex;
+.skip-link:focus {
+  transform: none;
+}
+
+/* Header */
+.site {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-header {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  padding: 0.6rem 1.4rem;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 500;
-  border: 1px solid transparent;
-  cursor: pointer;
-  background: none;
-  color: var(--color-text);
-  transition:
-    background-color var(--transition-med),
-    color var(--transition-med),
-    border-color var(--transition-med),
-    transform var(--transition-fast),
-    box-shadow var(--transition-fast);
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  max-width: 1680px;
+  margin-inline: auto;
+  padding: 0 var(--gutter);
+  height: clamp(60px, 9vh, 84px);
+  font-size: clamp(1rem, 1.5vw, 1.375rem);
+  font-weight: 700;
 }
 
-/* Use .btn-primary and .btn-ghost in App.alt.css for specifics */
+.site-header a {
+  text-decoration: none;
+  white-space: nowrap;
+  padding-block: 10px;
+}
 
-/* ===============
-   Media Queries
-   =============== */
+.site-header nav {
+  display: flex;
+  gap: clamp(14px, 2.6vw, 38px);
+}
 
-@media (max-width: 768px) {
-  :root {
-    --gutter: 1.25rem;
+.site-header nav a {
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 6px) / 0 4px no-repeat;
+}
+
+.site-header nav a[aria-current='page'] {
+  background-size: 100% 4px;
+}
+
+@media (max-width: 480px) {
+  .nav-home {
+    display: none;
+  }
+}
+
+/* Button: a painted slab that leans like the bay lines. */
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  margin-left: 7px;
+  padding: 0.85em 1.5em;
+  border: 0;
+  background: none;
+  color: var(--ground);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out);
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--text);
+  transform: skewX(calc(var(--slant) * -1));
+  transition: transform 200ms var(--ease-out);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:focus-visible {
+  outline-color: var(--text);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-header nav a:not([aria-current]):hover {
+    background-size: 100% 4px;
   }
 
-  body {
-    font-size: 15px;
+  .btn:hover::before {
+    transform: skewX(0deg);
   }
+}
+
+/* Footer */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px 48px;
+  padding: 40px max(var(--gutter), calc((100% - 1680px) / 2 + var(--gutter)));
+}
+
+.site-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+}
+
+.site-footer li a {
+  display: inline-block;
+  padding-block: 8px;
+}
+
+.note {
+  font-size: 1rem;
 }

@@ -1,89 +1,127 @@
-// Single source of truth for Work page cards + project detail pages.
-// Order here == order shown in the ScrollStack and drives
-// prev / next navigation on the detail page.
+// Single source of truth for every project: Home, Work and the project pages
+// all read from here, in this order.
+//
+// color: a paint class from css/index.css. Green is never used here, because
+//        green means the free spot.
+// image: { src, alt, width, height } or null. With an image, the bay and the
+//        project page show it.
+// photos: optional [{ src, alt, width, height, caption }], shown at the end
+//        of the project page only.
 
 export const projects = [
   {
-    slug: 'commonground',
-    eyebrow: 'Hackathon · 1st Place',
-    title: 'CommonGround — Hack4Change 2026',
-    shortDescription:
-      "Won 1st place building a real-time donation coordination platform for Moncton's homeless-serving organizations. Helps shelters post needs and donors respond in minutes instead of days.",
-    tech: ['Node.js', 'Express', 'MySQL', 'JWT'],
-    tags: ['Hackathon', '1st Place', 'Full-Stack'],
-    date: 'April 2026',
-    url: null,
-    longDescription: [
-      "CommonGround is a real-time donation coordination platform built for Moncton's homeless-serving organizations. The premise is simple: shelters and outreach teams post what they need right now — warm socks, baby formula, hot meals for ten — and local donors see those needs instantly and commit to bringing them in within minutes instead of days.",
-      'Built in 36 hours at Hack4Change 2026, where it took 1st place. My focus was the Node/Express API, MySQL schema, and JWT auth flow that connects the volunteer-facing UI to the org dashboard.',
-      "The win validated something I care about: shipping small, technically honest pieces of software that solve very specific local problems.",
+    slug: 'nordlot',
+    name: 'NordLot',
+    color: 'cobalt',
+    image: null,
+    line: 'Live parking, co-founder',
+    summary: 'Shows drivers which parking spots are free right now.',
+    role: 'Co-founder',
+    date: null,
+    tech: ['JavaScript', 'HTML', 'CSS', 'Mapbox', 'Capacitor', 'Node.js', 'Express', 'MySQL'],
+    url: 'https://nordlot.ca',
+    body: [
+      'Cameras read the parking lot every few seconds. The driver app then shows what is open, gives directions to the spot and takes payment.',
+      'Lot operators get a dashboard with live occupancy, violations, permits and payments. It is made for campuses, hospitals, airports, city garages and shops.',
+    ],
+    partsTitle: 'What I work on',
+    parts: [
+      ['Front end', 'The public site at nordlot.ca, and the dashboard where operators manage their lot.'],
+      ['Driver app', 'Where drivers find a spot, reserve it and pay.'],
+      ['Backend', 'Some of the code behind them.'],
+      ['Business side', 'Helping run the company.'],
     ],
   },
   {
-    slug: 'portfolio-site',
-    eyebrow: 'Personal · Full-Stack',
-    title: 'udayshishodia.org — Portfolio Website',
-    shortDescription:
-      'A multi-page personal portfolio showcasing my experience, projects, and contact info. Built as a React Router app with four dedicated pages, a warm off-white editorial theme, and custom animated UI pieces.',
-    tech: ['React 19', 'Vite 7', 'React Router 7', 'GSAP', 'Motion', 'Lenis'],
-    tags: ['Personal', 'Front-End', 'Animation'],
-    date: '2026',
-    url: 'https://udayshishodia.org',
-    longDescription: [
-      'A multi-page personal portfolio built as a React Router app with four dedicated pages (Home, Work, About, Contact), a warm off-white editorial theme, and custom animated UI pieces: a macOS-style Dock nav, a cursor-reactive TextPressure hero headline, a tilt-on-hover profile card, and a Lenis-powered scroll-stacking Work page.',
-      "The site is deliberately hand-rolled — no Tailwind, no UI kit, no CSS-in-JS. Every component is small enough to read top to bottom, and the design tokens live in a single CSS custom-property block so retheming means editing six variables.",
-      'It also doubles as a sandbox for experimenting with scroll-driven animation, routing patterns, and GSAP / Motion / Lenis without carrying any of that complexity into work projects.',
+    slug: 'commonground',
+    name: 'CommonGround',
+    color: 'orange',
+    image: null,
+    line: '1st place, Hack4Change 2026',
+    summary: 'Shows donors what local shelters need right now.',
+    role: 'API, database and sign-in',
+    date: 'March 2026',
+    tech: ['Node.js', 'Express', 'MySQL', 'JWT'],
+    url: null,
+    body: [
+      'Shelters and outreach teams in Moncton post what they need right now, like warm socks, baby formula or hot meals for ten. Local donors see those needs straight away and commit to bringing them in.',
+      'We built it in 72 hours at Hack4Change in March 2026, and it took 1st place. It is now being built for real use in Greater Moncton.',
+    ],
+    partsTitle: 'What I worked on',
+    parts: [
+      ['API', 'Node.js and Express, connecting the volunteer side to the shelter dashboard.'],
+      ['Database', 'The MySQL schema the app runs on.'],
+      ['Sign-in', 'The JWT sign-in flow for volunteers and shelters.'],
+    ],
+    photos: [
+      {
+        src: '/hack4change-team.jpg',
+        alt: 'Five people holding a large $2,000 cheque made out to Sudo rm-rf, dated 15 March 2026',
+        width: 1280,
+        height: 853,
+        caption: 'My team, Sudo rm-rf, being handed the $2,000 cheque.',
+      },
+      {
+        src: '/hack4change-group.jpg',
+        alt: 'A large group of people with certificates, and the winning team kneeling in front with the cheque',
+        width: 1280,
+        height: 853,
+        caption: 'Everyone at the end of Hack4Change, with us in front.',
+      },
     ],
   },
   {
     slug: 'tinytera',
-    eyebrow: 'Internship',
-    title: 'Software Developer Intern — TinyTera',
-    shortDescription:
-      'Built client-facing web apps and internal CRUD APIs within an existing design system. Focused on reusable components, clear data models, and maintainable endpoints.',
-    tech: ['React', 'Tailwind', 'ASP.NET Core', 'SQL Server', 'Git'],
-    tags: ['Internship', 'Full-Stack'],
+    name: 'TinyTera',
+    color: 'yellow',
+    image: null,
+    line: 'Software developer intern, 2025',
+    summary: 'Client web apps and internal APIs, inside a team.',
+    role: 'Software developer intern',
     date: '2025',
+    tech: ['React', 'Tailwind', 'ASP.NET Core', 'SQL Server', 'Git'],
     url: null,
-    longDescription: [
-      'As a Software Developer Intern at TinyTera I worked across client-facing web apps and internal CRUD APIs. The front-end work was React + Tailwind inside an existing design system; the back-end work was ASP.NET Core with SQL Server.',
-      'Most of what I took away was about shipping inside a team — reading existing code before writing new code, keeping diffs small, matching the house style, and treating the design system as a contract rather than a suggestion.',
-      'Useful counterweight to school projects where you own every file. On a team, your best work is usually the code that blends in cleanly with what was already there.',
+    body: [
+      'I worked across client-facing web apps and internal CRUD APIs. The front end was React and Tailwind inside an existing design system. The back end was ASP.NET Core with SQL Server.',
+      'Most of what I took away was about shipping inside a team: reading existing code before writing new code, keeping changes small and matching the house style.',
+      'On a team, your best work is usually the code that blends in cleanly with what was already there.',
     ],
   },
   {
     slug: 'atlantic-lottery',
-    eyebrow: 'Co-op',
-    title: 'Support Analyst — Atlantic Lottery Corporation',
-    shortDescription:
-      'Provided technical support for internal users across hardware, software, and network issues. Triaged tickets, documented fixes, and collaborated with Agile teams.',
-    tech: ['Jira', 'Confluence', 'ServiceNow', 'Agile'],
-    tags: ['Co-op', 'Support', 'SDLC'],
+    name: 'Atlantic Lottery',
+    color: 'sky',
+    image: null,
+    line: 'Support analyst co-op, 2024',
+    summary: 'Hardware, software and network support for staff.',
+    role: 'Support analyst, co-op',
     date: '2024',
+    tech: ['Jira', 'Confluence', 'ServiceNow'],
     url: null,
-    longDescription: [
-      'Co-op placement as a Support Analyst at Atlantic Lottery. I triaged hardware, software, and network issues for internal users, documented fixes in Confluence, and moved tickets through Jira and ServiceNow inside an Agile support team.',
-      "Support work isn't development, but it taught me the other half of the software lifecycle — what happens to your code after you ship it, and why boring things like clear log messages and readable error text are actually critical features.",
-      'It also made me a lot more deliberate about how I write diagnostic output in my own projects.',
+    body: [
+      'I sorted hardware, software and network issues for internal users, wrote up fixes in Confluence, and moved tickets through Jira and ServiceNow in an Agile support team.',
+      'Support work taught me what happens to code after you ship it, and why clear log messages and readable error text matter so much.',
+      'It also made me much more careful about the error messages in my own projects.',
     ],
   },
   {
-    slug: 'routing-blog',
-    eyebrow: 'Course Project',
-    title: 'Routing Blog Web Application',
-    shortDescription:
-      'Built a routed blog app with server-side rendering, database-backed posts, and a small admin flow as part of coursework at NBCC.',
-    tech: ['ASP.NET Core MVC', 'EF Core', 'SQL Server', 'Razor', 'Bootstrap'],
-    tags: ['School Project', 'Full-Stack'],
-    date: '2024',
-    url: null,
-    longDescription: [
-      'A routed blog web application built for coursework at NBCC. Server-side rendering via Razor, database-backed posts in SQL Server via EF Core, and a small admin flow for creating, editing, and removing entries.',
-      'The project was my first proper exposure to MVC routing, model binding, and writing EF Core queries — everything I learned here fed directly into later, more ambitious projects.',
+    slug: 'portfolio-site',
+    name: 'This website',
+    color: 'pink',
+    image: null,
+    line: 'Personal project, 2026',
+    summary: 'The site you are looking at.',
+    role: 'Personal project',
+    date: '2026',
+    tech: ['React 19', 'Vite 7', 'React Router 7', 'CSS'],
+    url: 'https://github.com/UdayShishodia/Portfolio',
+    body: [
+      'My portfolio, built from scratch. Every project has its own colour, and green always means free.',
+      'There is no Tailwind, UI kit or animation library. The drawings are SVG and everything that moves is plain CSS.',
     ],
   },
 ];
 
-export function getProjectIndexBySlug(slug) {
-  return projects.findIndex((p) => p.slug === slug);
+export function getProject(slug) {
+  return projects.find((p) => p.slug === slug);
 }

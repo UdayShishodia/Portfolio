@@ -1,53 +1,100 @@
+import { Link } from 'react-router-dom';
+
+import usePageTitle from '../hooks/usePageTitle';
+
+const STOPS = [
+  ['sky', 'Atlantic Lottery', '2024', 'Support analyst co-op', '/work/atlantic-lottery'],
+  ['yellow', 'TinyTera', '2025', 'Software developer intern', '/work/tinytera'],
+  ['orange', 'CommonGround', '2026', '1st place, Hack4Change', '/work/commonground'],
+  ['cobalt', 'NordLot', 'Now', 'Co-founder', '/work/nordlot'],
+];
+
+const SKILLS = [
+  ['Front end', 'React, Tailwind, HTML, CSS, JavaScript, Mapbox, Capacitor'],
+  ['Back end', 'ASP.NET Core, Node.js, Express, REST APIs, SQL Server, MySQL'],
+  ['Tools', 'Git, Jira, Confluence, ServiceNow'],
+];
+
 export default function AboutPage() {
+  usePageTitle('About');
+
   return (
-    <section id="about" className="about section">
-      <div className="container about-inner">
-        <div className="about-text">
-          <header className="section-header">
-            <div className="section-eyebrow">03 · About</div>
-            <h2 className="section-title">
-              Early-career developer with real-world experience.
-            </h2>
-          </header>
-
-          <p>
-            I&apos;m currently pursuing Information Technology – Software
-            Development at New Brunswick Community College in Moncton. My
-            high school years at Moncton High School were focused on
-            Computer Science, Calculus, and science courses, and I
-            graduated with the Principal&apos;s Award for Excellence.
-          </p>
-
-          <p>
-            Professionally, I&apos;ve worked as a Software Developer Intern
-            at TinyTera, where I built and maintained web applications using
-            React, Tailwind, ASP.NET Core, SQL Server, and core web
-            technologies like HTML, CSS, and JavaScript. I&apos;ve also
-            worked as a Support Analyst at Atlantic Lottery Corporation,
-            supporting internal users and collaborating with Agile teams
-            using tools like Jira, Confluence, and ServiceNow.
-          </p>
-
-          <p>
-            I care about building interfaces and tools that are functional,
-            honest, and easy to maintain — the kind of work that makes life
-            a little easier for the people using it and the team maintaining
-            it.
-          </p>
+    <>
+      <section className="about-top">
+        <div className="wrap">
+          <h1>From support tickets to production code</h1>
         </div>
-
-        <aside className="about-aside">
-          <div className="about-card">
-            <div className="about-card-title">Skills snapshot</div>
-            <ul className="about-card-list">
-              <li>Front-End: React, Tailwind, HTML, CSS, JavaScript</li>
-              <li>Back-End: ASP.NET Core, REST APIs, SQL Server</li>
-              <li>Tools: Jira, Confluence, ServiceNow, Git</li>
-              <li>Other: Customer support, time management, team work</li>
-            </ul>
+        <div className="about-bay">
+          <div className="about-bay-inner">
+            <img
+              src="/profile.jpg"
+              alt="Uday Shishodia, smiling, in glasses and a dark suit"
+              width="318"
+              height="375"
+            />
           </div>
-        </aside>
-      </div>
-    </section>
+        </div>
+      </section>
+
+      <section className="about-story paint-white">
+        <div className="wrap">
+          <h2>I’m Uday</h2>
+          <div>
+            <p>
+              I’m studying Information Technology, Software Development at New
+              Brunswick Community College in Moncton. Before that I went to
+              Moncton High School, where I graduated with the Principal’s Award
+              for Excellence.
+            </p>
+            <p>
+              At Atlantic Lottery I helped staff with hardware, software and
+              network problems. It taught me to care about what happens after code
+              ships. I like interfaces and tools that work, tell the truth and
+              are easy to look after.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="stops lot">
+        <h2 className="visually-hidden">Where I’ve been</h2>
+        <ol className="lot-row">
+          {STOPS.map(([color, name, year, role, to]) => (
+            <li key={name} className={`bay paint-${color}`}>
+              <Link to={to} className="bay-inner stop">
+                <span className="stop-year">{year}</span>
+                <span className="bay-label">
+                  <span className="bay-name">{name}</span>
+                  <span className="bay-line">{role}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="tools paint-ink">
+        <div className="wrap">
+          <h2>What I can do</h2>
+          <dl>
+            {SKILLS.map(([name, list]) => (
+              <div key={name}>
+                <dt>{name}</dt>
+                <dd>{list}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="last-spot paint-green">
+        <div className="wrap">
+          <h2>Looking for a junior developer?</h2>
+          <Link className="btn" to="/contact">
+            <span>Contact me</span>
+          </Link>
+        </div>
+      </section>
+    </>
   );
 }

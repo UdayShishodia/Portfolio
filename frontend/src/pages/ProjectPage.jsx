@@ -1,108 +1,117 @@
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams, useViewTransitionState } from 'react-router-dom';
 
-import { projects, getProjectIndexBySlug } from '../data/projects';
+import usePageTitle from '../hooks/usePageTitle';
+import { getProject, projects } from '../data/projects';
+
+function linkText(url) {
+  return url.includes('github.com') ? 'See the code' : `Visit ${new URL(url).host}`;
+}
 
 export default function ProjectPage() {
   const { slug } = useParams();
-  const index = getProjectIndexBySlug(slug);
+  const project = getProject(slug);
+  const opening = useViewTransitionState(`/work/${slug}`);
+  usePageTitle(project?.name);
 
-  if (index === -1) {
-    return <Navigate to="/work" replace />;
-  }
+  if (!project) return <Navigate to="/work" replace />;
 
-  const project = projects[index];
-  const prev = index > 0 ? projects[index - 1] : null;
-  const next = index < projects.length - 1 ? projects[index + 1] : null;
+  const next = projects[(projects.indexOf(project) + 1) % projects.length];
+  const { image } = project;
 
   return (
-    <section className="project-detail section section--no-border">
-      <div className="container">
-        <div className="project-detail-header">
-          {project.date && (
-            <div className="project-detail-date">{project.date}</div>
-          )}
-          <h1 className="project-detail-title">{project.title}</h1>
+    <article>
+      <header
+        className={`project-top paint-${project.color}${image ? ' has-photo' : ''}`}
+        style={{ viewTransitionName: opening ? 'bay' : 'none' }}
+      >
+        <div className="wrap">
+          <h1>{project.name}</h1>
+          <p>{project.summary}</p>
         </div>
-
-        <hr className="project-detail-rule" />
-
-        <div className="project-detail-grid">
-          <aside className="project-detail-sidebar">
-            <div className="project-detail-author">
+        <div className="project-bay" aria-hidden={image ? undefined : true}>
+          <div className="project-bay-inner">
+            {image && (
               <img
-                src="/profile.jpg"
-                alt="Uday Shishodia"
-                className="project-detail-author-img"
+                src={image.src}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
               />
-              <span className="project-detail-author-name">
-                Uday Shishodia
-              </span>
-            </div>
-
-            <hr className="project-detail-sidebar-rule" />
-
-            {prev && (
-              <div className="project-detail-meta">
-                <div className="project-detail-meta-label">
-                  Previous project
-                </div>
-                <Link
-                  to={`/work/${prev.slug}`}
-                  className="project-detail-nav-link"
-                >
-                  {prev.title}
-                </Link>
-              </div>
-            )}
-
-            {next && (
-              <div className="project-detail-meta">
-                <div className="project-detail-meta-label">Next project</div>
-                <Link
-                  to={`/work/${next.slug}`}
-                  className="project-detail-nav-link"
-                >
-                  {next.title}
-                </Link>
-              </div>
-            )}
-
-            <hr className="project-detail-sidebar-rule" />
-
-            <Link to="/work" className="project-detail-back">
-              ← Back to work
-            </Link>
-          </aside>
-
-          <div className="project-detail-main">
-            <div className="project-detail-eyebrow">{project.eyebrow}</div>
-
-            {project.longDescription.map((para, i) => (
-              <p key={`${project.slug}-${i}`} className="project-detail-body">
-                {para}
-              </p>
-            ))}
-
-            <div className="project-detail-tech-block">
-              <div className="project-detail-meta-label">Tech</div>
-              <div className="project-detail-tech-value">
-                {project.tech.join(' · ')}
-              </div>
-            </div>
-
-            {project.url && (
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="project-detail-url"
-              >
-                {project.url}
-              </a>
             )}
           </div>
         </div>
+      </header>
+
+      <div className="project-body paint-white">
+        <div className="wrap">
+          <dl className="facts">
+            <div>
+              <dt>My part</dt>
+              <dd>{project.role}</dd>
+            </div>
+            {project.date && (
+              <div>
+                <dt>When</dt>
+                <dd>{project.date}</dd>
+              </div>
+            )}
+            {project.tech && (
+              <div>
+                <dt>Tools</dt>
+                <dd>{project.tech.join(', ')}</dd>
+              </div>
+            )}
+            {project.url && (
+              <a className="btn" href={project.url}>
+                <span>{linkText(project.url)}</span>
+              </a>
+            )}
+          </dl>
+
+          <div className="story">
+            {project.body.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
+
+            {project.parts && (
+              <>
+                <h2>{project.partsTitle}</h2>
+                <dl className="parts">
+                  {project.parts.map(([name, text]) => (
+                    <div key={name}>
+                      <dt>{name}</dt>
+                      <dd>{text}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </>
+            )}
+
+            {project.photos?.map((photo) => (
+              <figure key={photo.src} className="story-photo">
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
+                  loading="lazy"
+                />
+                <figcaption className="note">{photo.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
       </div>
-    </section>
+
+      <nav className="project-next" aria-label="More work">
+        <Link to={`/work/${next.slug}`} className={`next-bay paint-${next.color}`}>
+          <span className="next-name">{next.name}</span>
+          <span className="next-label">Next project</span>
+        </Link>
+        <Link to="/work" className="next-all paint-ink">
+          All work
+        </Link>
+      </nav>
+    </article>
   );
 }

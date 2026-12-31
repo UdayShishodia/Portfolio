@@ -47,10 +47,21 @@ export default function AboutPage() {
               for Excellence.
             </p>
             <p>
-              At Atlantic Lottery I helped staff with hardware, software and
-              network problems. It taught me to care about what happens after code
-              ships. I like interfaces and tools that work, tell the truth and
-              are easy to look after.
+              I started out at Atlantic Lottery in 2024 as a support analyst
+              co-op, helping staff with hardware, software and network problems.
+              It taught me to care about what happens after code ships.
+            </p>
+            <p>
+              In March 2026, my team built CommonGround in 72 hours at the
+              Hack4Change hackathon and took 1st place. It shows donors what
+              local shelters need right now. I built the API, database and
+              sign-in, and it is now being built for real use in Greater
+              Moncton.
+            </p>
+            <p>
+              I’m also a co-founder of NordLot, which shows drivers which
+              parking spots are free. I work on the front end, the driver app
+              and some of the backend.
             </p>
           </div>
         </div>

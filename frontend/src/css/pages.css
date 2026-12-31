@@ -319,10 +319,6 @@
   padding-block: var(--section);
 }
 
-.index ul {
-  margin-top: 36px;
-}
-
 .index li a {
   display: grid;
   grid-template-columns: 1fr 1.5fr 1fr;

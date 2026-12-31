@@ -34,7 +34,7 @@ export default function WorkPage() {
 
       <section className="index paint-white">
         <div className="wrap">
-          <h2>Everything in one list</h2>
+          <h2 className="visually-hidden">All projects</h2>
           <ul>
             {projects.map((project) => (
               <li key={project.slug}>
